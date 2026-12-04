@@ -1,0 +1,541 @@
+{
+  "meta": {
+    "title": "新標準音楽理論1 問題集データ",
+    "version": "1.0.0"
+  },
+  "workbook119": [
+    [1,"F4","A4","M3"],[2,"A4","C5","m3"],[3,"E4","G4","m3"],[4,"G4","B4","M3"],
+    [5,"G4","D5","P5"],[6,"C4","F4","P4"],[7,"F4","C5","P5"],[8,"E4","C5","m6"],
+    [9,"E4","D5","m7"],[10,"C4","B4","M7"],[11,"E4","F4","m2"],[12,"B4","D5","m3"],
+    [13,"D4","F4","m3"],[14,"E4","G4","m3"],[15,"C4","E4","M3"],[16,"G4","B♭4","m3"],
+    [17,"F♯4","A4","m3"],[18,"F♯4","A♯4","M3"],[19,"G4","C♯5","+4"],[20,"B4","E♯5","+4"],
+    [21,"A4","B♭4","m2"],[22,"D♯4","F♯4","m3"],[23,"E♭4","D5","M7"],[24,"C♯4","A♯4","M6"],
+    [25,"D4","B♭4","m6"],[26,"E♭4","B♭4","P5"],[27,"D4","A♭4","o5"],[28,"F4","B4","+4"],
+    [29,"G4","C5","P4"],[30,"A♯3","E♯4","P5"],[31,"D4","A4","P5"],[32,"F♯4","C5","o5"],
+    [33,"A4","D♯5","+4"],[34,"F♯4","G♯4","M2"],[35,"B♭3","C4","M2"],[36,"B4","C♯5","M2"],
+    [37,"A♭4","D♭5","P4"],[38,"B♭3","F4","P5"],[39,"C4","D4","M2"],[40,"D4","E4","M2"],
+    [41,"E4","F4","m2"],[42,"F4","G4","M2"],[43,"G4","A4","M2"],[44,"A4","B4","M2"],
+    [45,"B4","C5","m2"],[46,"C4","E4","M3"],[47,"D4","F4","m3"],[48,"E4","G4","m3"],
+    [49,"F4","A4","M3"],[50,"G4","B4","M3"],[51,"A4","C5","m3"],[52,"B4","D5","m3"],
+    [53,"C4","F4","P4"],[54,"D4","G4","P4"],[55,"E4","A4","P4"],[56,"F4","B4","+4"],
+    [57,"G4","C5","P4"],[58,"A4","D5","P4"],[59,"B4","E5","P4"],[60,"C4","G4","P5"],
+    [61,"D4","A4","P5"],[62,"E4","B4","P5"],[63,"F4","C5","P5"],[64,"G4","D5","P5"],
+    [65,"A4","E5","P5"],[66,"B4","F5","o5"],[67,"C4","A4","M6"],[68,"D4","B4","M6"],
+    [69,"E4","C5","m6"],[70,"F4","D5","M6"],[71,"G4","E5","M6"],[72,"A4","F5","m6"],
+    [73,"B4","G5","m6"],[74,"C4","B4","M7"],[75,"D4","C5","m7"],[76,"E4","D5","m7"],
+    [77,"F4","E5","M7"],[78,"G4","F5","m7"],[79,"A4","G5","m7"],[80,"B4","A5","m7"],
+    [81,"B3","E4","P4"],[82,"C♯4","F♯4","P4"],[83,"D4","G4","P4"],[84,"D♯4","G♯4","P4"],
+    [85,"E4","A4","P4"],[86,"F♯4","B4","P4"],[87,"C4","G4","P5"],[88,"C♯4","G♯4","P5"],
+    [89,"D4","A4","P5"],[90,"E♭4","B♭4","P5"],[91,"E4","B4","P5"],[92,"F4","C5","P5"],
+    [93,"E♭4","A4","+4"],[94,"D4","G♯4","+4"],[95,"C♯4","G4","o5"],[96,"D4","A♭4","o5"],
+    [97,"B3","E♯4","+4"],[98,"A♯3","E4","o5"],[99,"D♭4","G4","+4"],[100,"C♯4","G4","o5"],
+    [101,"E♭4","B𝄫4","o5"],[102,"D♭4","G4","+4"],[103,"E♭4","A4","+4"],[104,"F4","C♭5","o5"],
+    [105,"B5","C6","m2"],[106,"A♭5","B♭5","M2"],[107,"F♯5","A5","m3"],[108,"F5","A5","M3"],
+    [109,"E♭5","A♭5","P4"],[110,"D5","A♭5","o5"],[111,"C5","G5","P5"],[112,"G♯4","E5","m6"],
+    [113,"F♯4","E♭5","o7"],[114,"E♭4","D♭5","m7"],[115,"D♭4","C5","M7"],[116,"C4","B𝄫4","o7"],
+    [117,"F♯4","B♭4","o4"],[118,"D4","G♭4","o4"],[119,"G♭4","A4","+2"]
+  ],
+  "chordTypes": [
+    { "key": "maj",  "label": "Major (maj)",    "intervals": [0,4,7], "desc": "明るい基本の3和音（1 - 3 - 5）" },
+    { "key": "m",    "label": "Minor (m)",      "intervals": [0,3,7], "desc": "3rdが半音下がった暗い響き（1 - ♭3 - 5）" },
+    { "key": "dim",  "label": "Diminish (dim)", "intervals": [0,3,6], "desc": "3rdと5thが半音下がった不安定な響き（1 - ♭3 - ♭5）" },
+    { "key": "sus4", "label": "Sus4",           "intervals": [0,5,7], "desc": "3rdの代わりに4thを鳴らす浮遊感（1 - 4 - 5）" },
+    { "key": "sus2", "label": "Sus2",           "intervals": [0,2,7], "desc": "3rdの代わりに2ndを鳴らす開放感（1 - 2 - 5）" },
+    { "key": "aug",  "label": "Augment (aug)",  "intervals": [0,4,8], "desc": "5thが半音上がった神秘的な響き（1 - 3 - ♯5）" }
+  ],
+  "majorKeys": [
+    { "key":"C",  "rootSemi":0,  "sigType":"none",  "count":0, "sig":"調号なし", "accOrder":"なし",          "notes":["C","D","E","F","G","A","B"],         "chords":["C△7","Dm7","Em7","F△7","G7","Am7","Bø7"],  "iii7":"E7",  "v6":"G6",  "vOverVii":"G/B",  "iOverIii":"C/E"  },
+    { "key":"G",  "rootSemi":7,  "sigType":"sharp", "count":1, "sig":"♯1個",    "accOrder":"F",             "notes":["G","A","B","C","D","E","F♯"],        "chords":["G△7","Am7","Bm7","C△7","D7","Em7","F♯ø7"], "iii7":"B7",  "v6":"D6",  "vOverVii":"D/F♯", "iOverIii":"G/B"  },
+    { "key":"D",  "rootSemi":2,  "sigType":"sharp", "count":2, "sig":"♯2個",    "accOrder":"F C",           "notes":["D","E","F♯","G","A","B","C♯"],       "chords":["D△7","Em7","F♯m7","G△7","A7","Bm7","C♯ø7"],"iii7":"F♯7", "v6":"A6",  "vOverVii":"A/C♯", "iOverIii":"D/F♯" },
+    { "key":"A",  "rootSemi":9,  "sigType":"sharp", "count":3, "sig":"♯3個",    "accOrder":"F C G",         "notes":["A","B","C♯","D","E","F♯","G♯"],      "chords":["A△7","Bm7","C♯m7","D△7","E7","F♯m7","G♯ø7"],"iii7":"C♯7", "v6":"E6",  "vOverVii":"E/G♯", "iOverIii":"A/C♯" },
+    { "key":"E",  "rootSemi":4,  "sigType":"sharp", "count":4, "sig":"♯4個",    "accOrder":"F C G D",       "notes":["E","F♯","G♯","A","B","C♯","D♯"],     "chords":["E△7","F♯m7","G♯m7","A△7","B7","C♯m7","D♯ø7"],"iii7":"G♯7", "v6":"B6",  "vOverVii":"B/D♯", "iOverIii":"E/G♯" },
+    { "key":"B",  "rootSemi":11, "sigType":"sharp", "count":5, "sig":"♯5個",    "accOrder":"F C G D A",     "notes":["B","C♯","D♯","E","F♯","G♯","A♯"],    "chords":["B△7","C♯m7","D♯m7","E△7","F♯7","G♯m7","A♯ø7"],"iii7":"D♯7", "v6":"F♯6", "vOverVii":"F♯/A♯","iOverIii":"B/D♯" },
+    { "key":"F♯", "rootSemi":6,  "sigType":"sharp", "count":6, "sig":"♯6個",    "accOrder":"F C G D A E",   "notes":["F♯","G♯","A♯","B","C♯","D♯","E♯"],   "chords":["F♯△7","G♯m7","A♯m7","B△7","C♯7","D♯m7","E♯ø7"],"iii7":"A♯7", "v6":"C♯6", "vOverVii":"C♯/E♯","iOverIii":"F♯/A♯"},
+    { "key":"C♯", "rootSemi":1,  "sigType":"sharp", "count":7, "sig":"♯7個",    "accOrder":"F C G D A E B", "notes":["C♯","D♯","E♯","F♯","G♯","A♯","B♯"],  "chords":["C♯△7","D♯m7","E♯m7","F♯△7","G♯7","A♯m7","B♯ø7"],"iii7":"E♯7", "v6":"G♯6", "vOverVii":"G♯/B♯","iOverIii":"C♯/E♯"},
+    { "key":"F",  "rootSemi":5,  "sigType":"flat",  "count":1, "sig":"♭1個",    "accOrder":"B",             "notes":["F","G","A","B♭","C","D","E"],        "chords":["F△7","Gm7","Am7","B♭△7","C7","Dm7","Eø7"],  "iii7":"A7",  "v6":"C6",  "vOverVii":"C/E",  "iOverIii":"F/A"  },
+    { "key":"B♭", "rootSemi":10, "sigType":"flat",  "count":2, "sig":"♭2個",    "accOrder":"B E",           "notes":["B♭","C","D","E♭","F","G","A"],       "chords":["B♭△7","Cm7","Dm7","E♭△7","F7","Gm7","Aø7"], "iii7":"D7",  "v6":"F6",  "vOverVii":"F/A",  "iOverIii":"B♭/D" },
+    { "key":"E♭", "rootSemi":3,  "sigType":"flat",  "count":3, "sig":"♭3個",    "accOrder":"B E A",         "notes":["E♭","F","G","A♭","B♭","C","D"],      "chords":["E♭△7","Fm7","Gm7","A♭△7","B♭7","Cm7","Dø7"],"iii7":"G7",  "v6":"B♭6", "vOverVii":"B♭/D", "iOverIii":"E♭/G" },
+    { "key":"A♭", "rootSemi":8,  "sigType":"flat",  "count":4, "sig":"♭4個",    "accOrder":"B E A D",       "notes":["A♭","B♭","C","D♭","E♭","F","G"],     "chords":["A♭△7","B♭m7","Cm7","D♭△7","E♭7","Fm7","Gø7"],"iii7":"C7",  "v6":"E♭6", "vOverVii":"E♭/G", "iOverIii":"A♭/C" },
+    { "key":"D♭", "rootSemi":1,  "sigType":"flat",  "count":5, "sig":"♭5個",    "accOrder":"B E A D G",     "notes":["D♭","E♭","F","G♭","A♭","B♭","C"],    "chords":["D♭△7","E♭m7","Fm7","G♭△7","A♭7","B♭m7","Cø7"],"iii7":"F7",  "v6":"A♭6", "vOverVii":"A♭/C", "iOverIii":"D♭/F" },
+    { "key":"G♭", "rootSemi":6,  "sigType":"flat",  "count":6, "sig":"♭6個",    "accOrder":"B E A D G C",   "notes":["G♭","A♭","B♭","C♭","D♭","E♭","F"],   "chords":["G♭△7","A♭m7","B♭m7","C♭△7","D♭7","E♭m7","Fø7"],"iii7":"B♭7", "v6":"D♭6", "vOverVii":"D♭/F", "iOverIii":"G♭/B♭"},
+    { "key":"C♭", "rootSemi":11, "sigType":"flat",  "count":7, "sig":"♭7個",    "accOrder":"B E A D G C F", "notes":["C♭","D♭","E♭","F♭","G♭","A♭","B♭"],  "chords":["C♭△7","D♭m7","E♭m7","F♭△7","G♭7","A♭m7","B♭ø7"],"iii7":"E♭7", "v6":"G♭6", "vOverVii":"G♭/B♭","iOverIii":"C♭/E♭"}
+  ],
+  "relatedKeys": [
+    { "base":": C",  "dom":": G",  "sub":": F",  "parMinor":": E♭" },
+    { "base":": G",  "dom":": D",  "sub":": C",  "parMinor":": B♭" },
+    { "base":": D",  "dom":": A",  "sub":": G",  "parMinor":": F"  },
+    { "base":": A",  "dom":": E",  "sub":": D",  "parMinor":": C"  },
+    { "base":": E",  "dom":": B",  "sub":": A",  "parMinor":": G"  },
+    { "base":": F",  "dom":": C",  "sub":": B♭", "parMinor":": A♭" },
+    { "base":": B♭", "dom":": F",  "sub":": E♭", "parMinor":": D♭" },
+    { "base":": E♭", "dom":": B♭", "sub":": A♭", "parMinor":": G♭" }
+  ],
+  "majorSystemModes": [
+    {
+      "idx": 0, "name": "Ionian (Major_Ⅰ)", "shortName": "Ionian", "degree": "Ⅰ", "baseStep": -2, "rootMidi": 48,
+      "steps": ["W","W","H","W","W","W","H"], "intervals": "R, 9, M3, 11, P5, 13, M7",
+      "chord": "C△7 (I△7) ※実践はトライアドC多用", "tensions": "9(D), 13(A)", "avoid": "11(F)",
+      "variations": "6 / sus4",
+      "note": "明るい曲のTonic。実践ではC△7よりトライアドCがよく使われ、sus4・6がバリエーションコードになります。",
+      "audioButtons": [
+        { "label": "▶ C△7 ＋ 9(D)・13(A) [テンション]", "steps": [{ "rootMidi": 48, "intervals": [0,4,7,11,14,21] }] },
+        { "label": "▶ C△7 ＋ 11(F) [アボイド]", "steps": [{ "rootMidi": 48, "intervals": [0,4,7,11,17] }] }
+      ]
+    },
+    {
+      "idx": 1, "name": "Dorian (Major_Ⅱ)", "shortName": "Dorian", "degree": "Ⅱ", "baseStep": -1, "rootMidi": 50,
+      "steps": ["W","H","W","W","W","H","W"], "intervals": "R, 9, m3, 11, P5, 13, m7",
+      "chord": "Dm7 (IIm7)", "tensions": "9(E), 11(G)", "avoid": "＊13(B)（かぎりなくテンションに近いアボイド）",
+      "variations": "m6（実践はVIm6多用）",
+      "note": "13thはTopノートだとテンション寄りだが、内声でm7とぶつかるとアボイド感が強くなります。m7全般に当てはめてもかっこいい定番スケールです。",
+      "audioButtons": [
+        { "label": "▶ Dm7 ＋ 13(B) [Topノート配置]", "steps": [{ "rootMidi": 50, "intervals": [0,3,7,10,21] }] },
+        { "label": "▶ Dm7 ＋ 13(B) [内声でm7と半音衝突]", "steps": [{ "rootMidi": 50, "intervals": [0,3,7,9,10] }] }
+      ]
+    },
+    {
+      "idx": 2, "name": "Phrygian (Major_Ⅲ)", "shortName": "Phrygian", "degree": "Ⅲ", "baseStep": 0, "rootMidi": 52,
+      "steps": ["H","W","W","W","H","W","W"], "intervals": "R, ♭9, m3, 11, P5, ♭13, m7",
+      "chord": "Em7 (IIIm7)", "tensions": "11(A)", "avoid": "♭9(F), ♭13(C)",
+      "variations": "I/III（メロディに♭13使用時 ※実質Ionian）",
+      "note": "アボイドが2つあるため注意。できるだけテンション11thを絡め、♭13を使う場合はI/IIIへ変形します。テクノ系1コードでも多用されます。",
+      "audioButtons": [
+        { "label": "▶ Em7 ＋ ♭9(F) [濁るアボイド]", "steps": [{ "rootMidi": 52, "intervals": [0,3,7,10,13] }] },
+        { "label": "▶ Em7 ＋ 11(A) [綺麗なテンション]", "steps": [{ "rootMidi": 52, "intervals": [0,3,7,10,17] }] },
+        { "label": "▶ Em7 ＋ ♭13(C) [濁るアボイド]", "steps": [{ "rootMidi": 52, "intervals": [0,3,7,10,20] }] }
+      ]
+    },
+    {
+      "idx": 3, "name": "Lydian (Major_Ⅳ)", "shortName": "Lydian", "degree": "Ⅳ", "baseStep": 1, "rootMidi": 53,
+      "steps": ["W","W","W","H","W","W","H"], "intervals": "R, 9, M3, ♯11, P5, 13, M7",
+      "chord": "F△7 (IV△7)", "tensions": "9(G), ♯11(B), 13(D)", "avoid": "無し（全テンション）",
+      "variations": "6",
+      "note": "Major scale最強テンション「♯11」を持ちアボイド無し。「m7にはDorian」と同じく「△7にはLydian」と広く使えます。",
+      "audioButtons": [
+        { "label": "▶ F△7 ＋ ♯11(B) [最強テンション]", "steps": [{ "rootMidi": 53, "intervals": [0,4,7,11,18] }] }
+      ]
+    },
+    {
+      "idx": 4, "name": "Mixo-Lydian (Major_Ⅴ)", "shortName": "Mixo-Lydian", "degree": "Ⅴ", "baseStep": 2, "rootMidi": 55,
+      "steps": ["W","W","H","W","W","H","W"], "intervals": "R, 9, M3, 11, P5, 13, m7",
+      "chord": "G7 (V7) ※実践はIIm7/V多用", "tensions": "9(A), 13(E)", "avoid": "11(C)",
+      "variations": "6 / sus4 / I/V / IIm7/V(=sus47/9)",
+      "note": "Major系唯一のドミナント対応スケール。実践ではIIm7/V(=sus47/9)が多用され、m7をブルーノートと捉えたI–Mixolydianも定番です。",
+      "audioButtons": [
+        { "label": "▶ G7 ＋ 9(A)・13(E) [テンション]", "steps": [{ "rootMidi": 55, "intervals": [0,4,7,10,14,21] }] },
+        { "label": "▶ Dm7/G (IIm7/V ＝ Gsus47/9)", "steps": [{ "rootMidi": 43, "intervals": [0,7,10,14,17] }] }
+      ]
+    },
+    {
+      "idx": 5, "name": "Aeolian (Major_Ⅵ)", "shortName": "Aeolian", "degree": "Ⅵ", "baseStep": -4, "rootMidi": 45,
+      "steps": ["W","H","W","W","H","W","W"], "intervals": "R, 9, m3, 11, P5, ♭13, m7",
+      "chord": "Am7 (VIm7)", "tensions": "9(B), 11(D)", "avoid": "♭13(F)（かなり厳しいアボイド）",
+      "variations": "なし（VI以外のポジションでは使われない）",
+      "note": "マイナートニック感が強くVI以外では使われません。♭13はかなり厳しいアボイドなので注意が必要です。",
+      "audioButtons": [
+        { "label": "▶ Am7 ＋ 9(B)・11(D) [テンション]", "steps": [{ "rootMidi": 45, "intervals": [0,3,7,10,14,17] }] },
+        { "label": "▶ Am7 ＋ ♭13(F) [厳しいアボイド]", "steps": [{ "rootMidi": 45, "intervals": [0,3,7,10,20] }] }
+      ]
+    },
+    {
+      "idx": 6, "name": "Locrian (Major_Ⅶ)", "shortName": "Locrian", "degree": "Ⅶ", "baseStep": -3, "rootMidi": 47,
+      "steps": ["H","W","W","H","W","W","W"], "intervals": "R, ♭9, m3, 11, o5, ♭13, m7",
+      "chord": "Bø7 (VIIø7)", "tensions": "11(E), ♭13(G)", "avoid": "♭9(C)（状況次第でテンションに聞こえることも）",
+      "variations": "V/VII（4度堆積の世界では最高汎用性）",
+      "note": "唯一の異常インターバル「o5」を持ちMajor scale離脱のきっかけとなるアグレッシブなスケール。4度堆積の世界では一番汎用性が高いです。",
+      "audioButtons": [
+        { "label": "▶ Bø7 ＋ 11(E)・♭13(G) [テンション]", "steps": [{ "rootMidi": 47, "intervals": [0,3,6,10,17,20] }] },
+        { "label": "▶ Bø7 ＋ ♭9(C) [アボイド]", "steps": [{ "rootMidi": 47, "intervals": [0,3,6,10,13] }] }
+      ]
+    }
+  ],
+  "tritonePairs": [
+    { "pair":"F － B（B － F）", "resolveM3":"C － E", "rootMidi":59, "tritoneIv":[0,6], "resolveMidi":60, "resolveIv":[0,4], "desc":"B→C、F→E へと反対方向に半音ずつ動き、C–E（M3）に解決します。" },
+    { "pair":"C － F♯（G♭）", "resolveM3":"D♭ － F（C♯ － E♯）", "rootMidi":60, "tritoneIv":[0,6], "resolveMidi":61, "resolveIv":[0,4], "desc":"C→D♭、F♯→F と半音ずつ動き、D♭–F（M3）に解決します。" },
+    { "pair":"D － G♯（A♭）", "resolveM3":"E♭ － G（D♯ － F𝄪）", "rootMidi":62, "tritoneIv":[0,6], "resolveMidi":63, "resolveIv":[0,4], "desc":"D→E♭、A♭→G と半音ずつ動き、E♭–G（M3）に解決します。" },
+    { "pair":"E － A♯（B♭）", "resolveM3":"F － A", "rootMidi":64, "tritoneIv":[0,6], "resolveMidi":65, "resolveIv":[0,4], "desc":"E→F、B♭→A と半音ずつ動き、F–A（M3）に解決します。" },
+    { "pair":"G － C♯（D♭）", "resolveM3":"A♭ － C（G♯ － B♯）", "rootMidi":67, "tritoneIv":[0,6], "resolveMidi":68, "resolveIv":[0,4], "desc":"G→A♭、D♭→C と半音ずつ動き、A♭–C（M3）に解決します。" },
+    { "pair":"A － D♯（E♭）", "resolveM3":"B♭ － D（A♯ － C𝄪）", "rootMidi":69, "tritoneIv":[0,6], "resolveMidi":70, "resolveIv":[0,4], "desc":"A→B♭、E♭→D と半音ずつ動き、B♭–D（M3）に解決します。" }
+  ],
+  "thirdFifthDrill": [
+    { "move":"Ⅰ△7 → Ⅵm7（C△7 → Am7）", "funcMove":"T → TS", "dir":"3度下進行", "evalMark":"◎", "category":"Functional motion（進みやすい 3度下進行）", "steps":[{ "rootMidi":48, "intervals":[0,4,7,11] },{ "rootMidi":45, "intervals":[0,3,7,10] }] },
+    { "move":"Ⅲm7 → Ⅰ△7（Em7 → C△7）", "funcMove":"DT → T", "dir":"3度下進行", "evalMark":"◎", "category":"Functional motion（進みやすい 3度下進行）", "steps":[{ "rootMidi":52, "intervals":[0,3,7,10] },{ "rootMidi":48, "intervals":[0,4,7,11] }] },
+    { "move":"Ⅳ△7 → Ⅱm7（F△7 → Dm7）", "funcMove":"S → SD", "dir":"3度下進行", "evalMark":"◎", "category":"Functional motion（進みやすい 3度下進行）", "steps":[{ "rootMidi":53, "intervals":[0,4,7,11] },{ "rootMidi":50, "intervals":[0,3,7,10] }] },
+    { "move":"Ⅴ7 → Ⅲm7（G7 → Em7）",   "funcMove":"D → DT", "dir":"3度下進行", "evalMark":"◎", "category":"Functional motion（進みやすい 3度下進行）", "steps":[{ "rootMidi":55, "intervals":[0,4,7,10] },{ "rootMidi":52, "intervals":[0,3,7,10] }] },
+    { "move":"Ⅵm7 → Ⅳ△7（Am7 → F△7）", "funcMove":"TS → S", "dir":"3度下進行", "evalMark":"◎", "category":"Functional motion（進みやすい 3度下進行）", "steps":[{ "rootMidi":57, "intervals":[0,3,7,10] },{ "rootMidi":53, "intervals":[0,4,7,11] }] },
+    { "move":"Ⅰ△7 → Ⅲm7（C△7 → Em7）", "funcMove":"T → DT", "dir":"3度上進行", "evalMark":"▲", "category":"Resistive motion（抵抗感・反抗的進行）", "steps":[{ "rootMidi":48, "intervals":[0,4,7,11] },{ "rootMidi":52, "intervals":[0,3,7,10] }] },
+    { "move":"Ⅱm7 → Ⅳ△7（Dm7 → F△7）", "funcMove":"SD → S", "dir":"3度上進行", "evalMark":"▲", "category":"Resistive motion（抵抗感・反抗的進行）", "steps":[{ "rootMidi":50, "intervals":[0,3,7,10] },{ "rootMidi":53, "intervals":[0,4,7,11] }] },
+    { "move":"Ⅳ△7 → Ⅵm7（F△7 → Am7）", "funcMove":"S → TS", "dir":"3度上進行", "evalMark":"▲", "category":"Resistive motion（抵抗感・反抗的進行）", "steps":[{ "rootMidi":53, "intervals":[0,4,7,11] },{ "rootMidi":57, "intervals":[0,3,7,10] }] },
+    { "move":"Ⅰ△7 → Ⅴ7（C△7 → G7）",   "funcMove":"T → D",  "dir":"5度上進行（メジャー絡み）", "evalMark":"✕", "category":"Resistive motion（抵抗感・反抗的進行）", "steps":[{ "rootMidi":48, "intervals":[0,4,7,11] },{ "rootMidi":55, "intervals":[0,4,7,10] }] },
+    { "move":"Ⅳ△7 → Ⅰ△7（F△7 → C△7）", "funcMove":"S → T",  "dir":"5度上進行（メジャー絡み）", "evalMark":"✕", "category":"Resistive motion（抵抗感・反抗的進行）", "steps":[{ "rootMidi":53, "intervals":[0,4,7,11] },{ "rootMidi":48, "intervals":[0,4,7,11] }] },
+    { "move":"Ⅴ7 → Ⅱm7（G7 → Dm7）",   "funcMove":"D → SD", "dir":"5度上進行（メジャー絡み）", "evalMark":"▲", "category":"Resistive motion（抵抗感・反抗的進行）", "steps":[{ "rootMidi":55, "intervals":[0,4,7,10] },{ "rootMidi":50, "intervals":[0,3,7,10] }] },
+    { "move":"Ⅱm7 → Ⅵm7（Dm7 → Am7）", "funcMove":"SD → TS","dir":"5度上進行（マイナー同士）", "evalMark":"△", "category":"ニュートラル（マイナーコードの5度進行）", "steps":[{ "rootMidi":50, "intervals":[0,3,7,10] },{ "rootMidi":57, "intervals":[0,3,7,10] }] },
+    { "move":"Ⅲm7 → Ⅶø7（Em7 → Bø7）", "funcMove":"DT → SD","dir":"5度上進行（マイナー系同士）", "evalMark":"△", "category":"ニュートラル（マイナーコードの5度進行）", "steps":[{ "rootMidi":52, "intervals":[0,3,7,10] },{ "rootMidi":59, "intervals":[0,3,6,10] }] },
+    { "move":"Ⅵm7 → Ⅲm7（Am7 → Em7）", "funcMove":"TS → DT","dir":"5度上進行（マイナー同士）", "evalMark":"△", "category":"ニュートラル（マイナーコードの5度進行）", "steps":[{ "rootMidi":57, "intervals":[0,3,7,10] },{ "rootMidi":52, "intervals":[0,3,7,10] }] }
+  ],
+  "borrowedChordsInC": [
+    { "chord":"G△7",  "source":"属調（: G ／ P5上）の Ⅰ△7",        "prog":"C△7 → G△7 → Em7",   "steps":[{ "rootMidi":48, "intervals":[0,4,7,11] },{ "rootMidi":55, "intervals":[0,4,7,11] },{ "rootMidi":52, "intervals":[0,3,7,10] }] },
+    { "chord":"Bm7",  "source":"属調（: G ／ P5上）の Ⅲm7",        "prog":"C△7 → Bm7 → Em7",   "steps":[{ "rootMidi":48, "intervals":[0,4,7,11] },{ "rootMidi":47, "intervals":[0,3,7,10] },{ "rootMidi":52, "intervals":[0,3,7,10] }] },
+    { "chord":"B7",   "source":"属調（: G ／ P5上）の Ⅲ7",         "prog":"F♯ø7 → B7 → Em7",   "steps":[{ "rootMidi":54, "intervals":[0,3,6,10] },{ "rootMidi":47, "intervals":[0,4,7,10] },{ "rootMidi":52, "intervals":[0,3,7,10] }] },
+    { "chord":"D7",   "source":"属調（: G ／ P5上）の Ⅴ7",         "prog":"C△7 → D7 → G7",     "steps":[{ "rootMidi":48, "intervals":[0,4,7,11] },{ "rootMidi":50, "intervals":[0,4,7,10] },{ "rootMidi":55, "intervals":[0,4,7,10] }] },
+    { "chord":"F♯ø7", "source":"属調（: G ／ P5上）の Ⅶø7",        "prog":"F♯ø7 → B7 → Em7",   "steps":[{ "rootMidi":54, "intervals":[0,3,6,10] },{ "rootMidi":47, "intervals":[0,4,7,10] },{ "rootMidi":52, "intervals":[0,3,7,10] }] },
+    { "chord":"Gm7",  "source":"下属調（: F ／ P4上）の Ⅱm7",       "prog":"Gm7 → C7 → F△7",    "steps":[{ "rootMidi":55, "intervals":[0,3,7,10] },{ "rootMidi":48, "intervals":[0,4,7,10] },{ "rootMidi":53, "intervals":[0,4,7,11] }] },
+    { "chord":"A7",   "source":"下属調（: F ／ P4上）の Ⅲ7",       "prog":"Eø7 → A7 → Dm7",    "steps":[{ "rootMidi":52, "intervals":[0,3,6,10] },{ "rootMidi":57, "intervals":[0,4,7,10] },{ "rootMidi":50, "intervals":[0,3,7,10] }] },
+    { "chord":"B♭△7", "source":"下属調（: F ／ P4上）の Ⅳ△7",      "prog":"C△7 → B♭△7 → F△7",  "steps":[{ "rootMidi":48, "intervals":[0,4,7,11] },{ "rootMidi":46, "intervals":[0,4,7,11] },{ "rootMidi":53, "intervals":[0,4,7,11] }] },
+    { "chord":"C7",   "source":"下属調（: F ／ P4上）の Ⅴ7",       "prog":"Gm7 → C7 → F△7",    "steps":[{ "rootMidi":55, "intervals":[0,3,7,10] },{ "rootMidi":48, "intervals":[0,4,7,10] },{ "rootMidi":53, "intervals":[0,4,7,11] }] },
+    { "chord":"Eø7",  "source":"下属調（: F ／ P4上）の Ⅶø7",      "prog":"Eø7 → A7 → Dm7",    "steps":[{ "rootMidi":52, "intervals":[0,3,6,10] },{ "rootMidi":57, "intervals":[0,4,7,10] },{ "rootMidi":50, "intervals":[0,3,7,10] }] },
+    { "chord":"E♭△7", "source":"同主(短)調（: E♭ ／ m3上）の Ⅰ△7", "prog":"C△7 → E♭△7 → A♭△7", "steps":[{ "rootMidi":48, "intervals":[0,4,7,11] },{ "rootMidi":51, "intervals":[0,4,7,11] },{ "rootMidi":56, "intervals":[0,4,7,11] }] },
+    { "chord":"Fm7",  "source":"同主(短)調（: E♭ ／ m3上）の Ⅱm7", "prog":"F△7 → Fm7 → C△7",   "steps":[{ "rootMidi":53, "intervals":[0,4,7,11] },{ "rootMidi":53, "intervals":[0,3,7,10] },{ "rootMidi":48, "intervals":[0,4,7,11] }] },
+    { "chord":"A♭△7", "source":"同主(短)調（: E♭ ／ m3上）の Ⅳ△7", "prog":"A♭△7 → B♭7 → C",    "steps":[{ "rootMidi":56, "intervals":[0,4,7,11] },{ "rootMidi":58, "intervals":[0,4,7,10] },{ "rootMidi":48, "intervals":[0,4,7] }] },
+    { "chord":"B♭7",  "source":"同主(短)調（: E♭ ／ m3上）の Ⅴ7",  "prog":"A♭△7 → B♭7 → C",    "steps":[{ "rootMidi":56, "intervals":[0,4,7,11] },{ "rootMidi":58, "intervals":[0,4,7,10] },{ "rootMidi":48, "intervals":[0,4,7] }] },
+    { "chord":"Cm7",  "source":"同主(短)調（: E♭ ／ m3上）の Ⅵm7", "prog":"C△7 → Cm7 → F△7",   "steps":[{ "rootMidi":48, "intervals":[0,4,7,11] },{ "rootMidi":48, "intervals":[0,3,7,10] },{ "rootMidi":53, "intervals":[0,4,7,11] }] },
+    { "chord":"Dø7",  "source":"同主(短)調（: E♭ ／ m3上）の Ⅶø7", "prog":"Dø7 → G7 → C",      "steps":[{ "rootMidi":50, "intervals":[0,3,6,10] },{ "rootMidi":55, "intervals":[0,4,7,10] },{ "rootMidi":48, "intervals":[0,4,7] }] }
+  ],
+  "modeResolveDrill": [
+    { "mode":"Ⅰ：Ionian (C△7)", "chordRoot":48, "chordIv":[0,4,7,11], "tension":"9th (D)", "targets":"R (C) または M3 (E)", "app":62, "cen1":60, "cen2":64, "note":"C△7上で9th(D)から全音下行(C)または全音上行(E)へ解決する基本のTension resolveです。" },
+    { "mode":"Ⅱ：Dorian (Dm7)", "chordRoot":50, "chordIv":[0,3,7,10], "tension":"11th (G)", "targets":"m3 (F) または P5 (A)", "app":67, "cen1":65, "cen2":69, "note":"Dm7上で11th(G)からm3(F)またはP5(A)へ全音で解決します。" },
+    { "mode":"Ⅲ：Phrygian (Em7)", "chordRoot":52, "chordIv":[0,3,7,10], "tension":"11th (A)", "targets":"m3 (G) または P5 (B)", "app":69, "cen1":67, "cen2":71, "note":"Phrygian唯一のテンション11th(A)からm3(G)またはP5(B)へ全音で解決します。" },
+    { "mode":"Ⅳ：Lydian (F△7)", "chordRoot":53, "chordIv":[0,4,7,11], "tension":"♯11th (B)", "targets":"M3 (A) または P5 (C)", "app":71, "cen1":69, "cen2":72, "note":"Lydian特有の♯11th(B)から全音下行(A)または半音上行(C)へ美しく解決します。" },
+    { "mode":"Ⅴ：Mixo-lydian (G7)", "chordRoot":55, "chordIv":[0,4,7,10], "tension":"13th (E)", "targets":"P5 (D) または m7 (F)", "app":76, "cen1":74, "cen2":77, "note":"G7上で13th(E)から全音下行(D)または半音上行(F)へ解決します。" },
+    { "mode":"Ⅵ：Aeolian (Am7)", "chordRoot":45, "chordIv":[0,3,7,10], "tension":"9th (B)", "targets":"R (A) または m3 (C)", "app":71, "cen1":69, "cen2":72, "note":"Am7上で9th(B)から全音下行(A)または半音上行(C)へ解決します。" },
+    { "mode":"Ⅶ：Locrian (Bø7)", "chordRoot":47, "chordIv":[0,3,6,10], "tension":"♭13th (G)", "targets":"o5 (F) または m7 (A)", "app":79, "cen1":77, "cen2":81, "note":"Bø7上で♭13th(G)から全音下行(F)または全音上行(A)へ解決します。" }
+  ],
+  "microModulationEtudes": [
+    {
+      "num": 1,
+      "progText": "Am7(9) ― Gm7(9) ― C7(9,13) ― F△7(9) ― Em7 ― D7(9,13) ― B♭7(9,13)",
+      "question": "『ミクロ転調コード進行集 [1]』に含まれる「Gm7 → C7 → F△7」は、Key of C からどの関係調へのミクロ転調（Ⅱm7–Ⅴ7–Ⅰ△7）か？",
+      "correct": "下属調（: F ／ P4上）へのミクロ転調",
+      "distractors": ["属調（: G ／ P5上）へのミクロ転調","同主(短)調（: E♭ ／ m3上）へのミクロ転調","転調ではなくすべて Key of C のダイアトニック進行"],
+      "explanation": "Gm7–C7–F△7 は下属調（: F）の Ⅱm7–Ⅴ7–Ⅰ△7 です。後半の D7（属調 :G のⅤ7）や B♭7（同主短調 :E♭ のⅤ7）と合わせて関係調を行き来しています。",
+      "steps": [{ "rootMidi":45,"intervals":[0,3,7,10,14] },{ "rootMidi":43,"intervals":[0,3,7,10,14] },{ "rootMidi":48,"intervals":[0,4,7,10,14] },{ "rootMidi":41,"intervals":[0,4,7,11,14] },{ "rootMidi":40,"intervals":[0,3,7,10] },{ "rootMidi":50,"intervals":[0,4,7,10,14] },{ "rootMidi":46,"intervals":[0,4,7,10,14] }]
+    },
+    {
+      "num": 2,
+      "progText": "C ― Gm7 ― F△7(9) ― Fm7(9)",
+      "question": "『ミクロ転調コード進行集 [2]』の4小節目「F△7(9) → Fm7(9)」で使われている借用コード【Fm7】の出所はどれ？",
+      "correct": "同主(短)調（: E♭ ／ m3上）の Ⅱm7（サブドミナントマイナー）",
+      "distractors": ["属調（: G ／ P5上）の Ⅳ△7","下属調（: F ／ P4上）の Ⅰ△7","Key of C の Ⅳ△7 のバリエーションコード"],
+      "explanation": "C → Gm7（:FのⅡm7）→ F△7 → Fm7（:E♭のⅡm7）と繋ぐ定番の切ないミクロ転調です。",
+      "steps": [{ "rootMidi":48,"intervals":[0,4,7] },{ "rootMidi":43,"intervals":[0,3,7,10] },{ "rootMidi":41,"intervals":[0,4,7,11,14] },{ "rootMidi":41,"intervals":[0,3,7,10,14] }]
+    },
+    {
+      "num": 3,
+      "progText": "C ― B♭6 ― Am7 ― A♭△7",
+      "question": "『ミクロ転調コード進行集 [3]』でベース音が「C → B♭ → A → A♭」と下降する際に使われている借用コード2つ（B♭6・A♭△7）の出所はどれ？",
+      "correct": "B♭6 ＝ 下属調（: F）の Ⅳ6 ／ A♭△7 ＝ 同主(短)調（: E♭）の Ⅳ△7",
+      "distractors": ["B♭6 ＝ 属調（: G）の Ⅲm7 ／ A♭△7 ＝ 下属調（: F）の Ⅴ7","どちらも属調（: G）からの借用コード","どちらも Key of C のダイアトニックコード"],
+      "explanation": "B♭系は下属調(:F)のⅣ、A♭△7は同主(短)調(:E♭)のⅣ△7にあたり、ベースを滑らかに下降させる美しいミクロ転調です。",
+      "steps": [{ "rootMidi":48,"intervals":[0,4,7] },{ "rootMidi":46,"intervals":[0,4,7,9] },{ "rootMidi":45,"intervals":[0,3,7,10] },{ "rootMidi":44,"intervals":[0,4,7,11] }]
+    },
+    {
+      "num": 4,
+      "progText": "Am ― Em7 ― Dm7 ― G△7 ― Am ― Em7 ― Dm7 ― B♭△7",
+      "question": "『ミクロ転調コード進行集 [4]』で、前半の折り返し【G△7】と後半の折り返し【B♭△7】がそれぞれ借用している関係調の組み合わせはどれ？",
+      "correct": "G△7 ＝ 属調（: G）の Ⅰ△7 ／ B♭△7 ＝ 下属調（: F）の Ⅳ△7",
+      "distractors": ["G△7 ＝ 下属調（: F）の Ⅱm7 ／ B♭△7 ＝ 属調（: G）の Ⅲ7","G△7 ＝ 同主(短)調（: E♭）の Ⅲm7 ／ B♭△7 ＝ 属調（: G）の Ⅴ7","どちらも Key of C のダイアトニックコード"],
+      "explanation": "同じ Am–Em7–Dm7 の流れから、1回目は属調(:G)のG△7へ明るく開き、2回目は下属調(:F)のB♭△7へ色彩を変える対比テクニックです。",
+      "steps": [{ "rootMidi":45,"intervals":[0,3,7] },{ "rootMidi":40,"intervals":[0,3,7,10] },{ "rootMidi":50,"intervals":[0,3,7,10] },{ "rootMidi":43,"intervals":[0,4,7,11] },{ "rootMidi":45,"intervals":[0,3,7] },{ "rootMidi":40,"intervals":[0,3,7,10] },{ "rootMidi":50,"intervals":[0,3,7,10] },{ "rootMidi":46,"intervals":[0,4,7,11] }]
+    },
+    {
+      "num": 5,
+      "progText": "C△7 ― B♭△7(9) ― A♭△7 ― G△7(9)",
+      "question": "『ミクロ転調コード進行集 [5]』の4つのメジャー7thコード（C△7 → B♭△7 → A♭△7 → G△7）が順番に借用している関係調の並びはどれ？",
+      "correct": "元の調（: C）→ 下属調（: F）→ 同主(短)調（: E♭）→ 属調（: G）",
+      "distractors": ["元の調（: C）→ 属調（: G）→ 下属調（: F）→ 同主(短)調（: E♭）","同主(短)調（: E♭）→ 属調（: G）→ 元の調（: C）→ 下属調（: F）","すべて同じ1つのスケール内のダイアトニック進行"],
+      "explanation": "C△7(:CのⅠ) → B♭△7(:FのⅣ) → A♭△7(:E♭のⅣ) → G△7(:GのⅠ) と、3つの関係調すべてを1小節ずつ経由する鮮やかな進行です。",
+      "steps": [{ "rootMidi":48,"intervals":[0,4,7,11] },{ "rootMidi":46,"intervals":[0,4,7,11,14] },{ "rootMidi":44,"intervals":[0,4,7,11] },{ "rootMidi":43,"intervals":[0,4,7,11,14] }]
+    },
+    {
+      "num": 6,
+      "progText": "F♯ø7 ― F△7 ― E7(♭9) ― A+7 ― A7 ― Dm7(9) ― Dø7 ― G7(♭9) ― Gm7(9) ― C7(9,13)",
+      "question": "『ミクロ転調コード進行集 [6]』の後半に登場する「E7(♭9) → A+7 → A7 → Dm7(9)」の動きが果たしている役割はどれ？",
+      "correct": "P4進行（広義のDominant motion）をドミナントコードで連鎖させ、下属調の Ⅲ7（A7）経由で Dm7 へ強く導いている",
+      "distractors": ["すべてトライトーンを除去した Scale tone motion である","転調を禁止するために同じコードトーンだけを繰り返している","Resistive motion（5度上進行）だけで終止感を作っている"],
+      "explanation": "E7(♭9) → A+7 → A7 → Dm7 は E→A→D のP4進行連鎖に、HmP5b由来の(♭9)や(+7)の色彩を加えた高度なミクロ転調です。",
+      "steps": [{ "rootMidi":54,"intervals":[0,3,6,10] },{ "rootMidi":53,"intervals":[0,4,7,11] },{ "rootMidi":52,"intervals":[0,4,7,10,13] },{ "rootMidi":45,"intervals":[0,4,8,10] },{ "rootMidi":45,"intervals":[0,4,7,10] },{ "rootMidi":50,"intervals":[0,3,7,10,14] },{ "rootMidi":50,"intervals":[0,3,6,10] },{ "rootMidi":43,"intervals":[0,4,7,10,13] }]
+    }
+  ],
+  "theoryQuestions": {
+    "scale_theory": [
+      {
+        "prompt": "【テンションとアボイドの法則】コードトーン以外のスケール構成音を判別する基本ルールと、その2つの例外はどれ？",
+        "correct": "左隣のコードトーンと全音＝テンション／半音＝アボイド（例外：①Dorianの13th ②ドミナントコードの♭9）",
+        "distractors": ["左隣のコードトーンと半音＝テンション／全音＝アボイド（例外：①Lydianの♯11 ②Ionianの9th）","右隣のコードトーンと全音＝テンション／半音＝アボイド（例外：①Phrygianの11th ②Aeolianの9th）","ルート音との距離が奇数の音＝テンション／偶数の音＝アボイド（例外は存在しない）"],
+        "explanation": "基本法則は「左隣のコードトーンから全音ならテンション、半音ならアボイド」です。例外は①Dorianの13th、②ドミナントコードの♭9の2例だけです。"
+      },
+      {
+        "prompt": "Dorian（Major scaleのⅡ）における【13th】の特殊な性質と、ボイシングによる響きの違いはどれ？",
+        "correct": "「かぎりなくテンションに近いアボイド」。Topノートだとテンション寄りだが、内声でm7とぶつかるとアボイド感が強くなる",
+        "distractors": ["完全に濁る厳しいアボイドであり、Topノートに置いても一切使用できない","誰が聴いても完全に安定したコードトーンであり、内声でm7と隣り合わせても全く濁らない","Dorianには13thが存在せず、代わりに♭13thをテンションとして使用する"],
+        "explanation": "Dorianの13thは約半数強の人がアボイドに感じるとされ、m7と内声で半音衝突するとアボイド感が強まります。m7全般に当てはめてもかっこいい定番スケールです。",
+        "audioButtons": [
+          { "label": "▶ Dm7 ＋ 13(B) [Topノート配置]", "steps": [{ "rootMidi": 50, "intervals": [0,3,7,10,21] }] },
+          { "label": "▶ Dm7 ＋ 13(B) [内声でm7と半音衝突]", "steps": [{ "rootMidi": 50, "intervals": [0,3,7,9,10] }] }
+        ]
+      },
+      {
+        "prompt": "Phrygian（Major scaleのⅢ）のポジションで、メロディにアボイドである【♭13】を使う場合の実践的な対処法はどれ？",
+        "correct": "コードをバリエーションコードの「I/III」に変える（この時スケールは実質Ionianになる）",
+        "distractors": ["コードを「VIIø7」に変えて、♭13をトライトーンに吸収させる","メロディ側の♭13を必ず半音上げて13（Dorian）に書き換える","ベース音を半音下げて、強制的にLydianスケールへ移行する"],
+        "explanation": "Phrygian（Em7）でメロディに♭13（C）を伸ばす場合、コードを I/III（C/E）に変えることで実質Ionianの響きになり違和感なく処理できます。"
+      },
+      {
+        "prompt": "Major scale systemにおいて、「△7コード全般にオールマイティに使える」スケールと、その最強テンションはどれ？",
+        "correct": "Lydian（アボイド無し・全テンション）／ 最強テンション【♯11】",
+        "distractors": ["Ionian（アボイド無し・全テンション）／ 最強テンション【11】","Mixo-Lydian（アボイド無し・全テンション）／ 最強テンション【♭7】","Aeolian（アボイド無し・全テンション）／ 最強テンション【♭13】"],
+        "explanation": "Lydian（Major_Ⅳ）はアボイドが無く全テンションであり、トニック感も薄いため△7コード全般にオールマイティに活用できます。"
+      },
+      {
+        "prompt": "Mixo-Lydian（Major scaleのⅤ）について、実践の現場で V7 よりもよく使われるコード形と、ブルース・ロック的な応用例はどれ？",
+        "correct": "実践コード：IIm7/V（＝sus47/9）／ 応用：m7をブルーノートと捉えた「I – Mixolydian」",
+        "distractors": ["実践コード：VIIø7/V ／ 応用：M7をブルーノートと捉えた「IV – Mixolydian」","実践コード：IIIm7/V ／ 応用：♭9を強調した「VI – Mixolydian」","実践コード：IV△7/V ／ 応用：o5を強調した「VII – Mixolydian」"],
+        "explanation": "Major系唯一のドミナント対応スケールであるMixo-Lydianでは、V7の代わりに IIm7/V（Dm7/G＝Gsus47/9）が多用されます。",
+        "audioButtons": [{ "label": "▶ Dm7/G (IIm7/V ＝ Gsus47/9)", "steps": [{ "rootMidi": 43, "intervals": [0,7,10,14,17] }] }]
+      },
+      {
+        "prompt": "Aeolian（Major_Ⅵ）と Locrian（Major_Ⅶ）の特徴・運用上の注意点として正しいものはどれ？",
+        "correct": "Aeolianはマイナートニック感が強くVI以外で使われない（♭13は厳しいアボイド）。Locrianはo5を持つ離脱のきっかけだが、4度堆積の世界では最も汎用性が高い",
+        "distractors": ["Aeolianはm7コード全般で最も汎用性が高く、Locrianは明るいトニック終止に多用される","Aeolianの♭13はテンションとして自由に伸ばせるが、Locrianの11は最も厳しいアボイドである","Locrianには異常インターバルが含まれないため、Major scale内にとどまり続ける"],
+        "explanation": "AeolianはVI専用で♭13の扱いに注意が必要です。Locrianは唯一の異常インターバル「o5」を持ちますが、4度堆積の世界では一番の汎用性を持ちます。"
+      },
+      {
+        "prompt": "Chromatic scaleから「Diatonic scale」を選抜する2つの条件と、Primary scale（親スケール）2グループの全音分割比率はどれ？",
+        "correct": "5全音・2半音で半音連続なし（全14通り）／ Major scale＝[2:3]、Real minor scale＝[1:4]",
+        "distractors": ["4全音・3半音で半音連続なし（全12通り）／ Major scale＝[1:4]、Real minor scale＝[2:3]","5全音・2半音で半音連続可（全21通り）／ Major scale＝[3:2]、Real minor scale＝[4:1]","6全音・1半音（全7通り）／ Major scale＝[2:2]、Real minor scale＝[1:3]"],
+        "explanation": "Chromatic scaleから「5全音・2半音」「半音は連続しない」で14種のDiatonic scaleが導かれ、Major scale[2:3]とReal minor scale[1:4]の2系統に大別されます。"
+      }
+    ],
+    "score_rules": [
+      {
+        "prompt": "臨時記号（音符の左に付く ♯・♭・♮）の有効範囲のルールとして【正しい】ものはどれ？",
+        "correct": "同じ小節内の「その高さ（位置）の音符」にのみ有効（オクターブ上下には影響しない）",
+        "distractors": ["同じ小節内であれば、オクターブ上下の同名音すべてに自動で適用される","一度臨時記号が付くと、次に ♮（ナチュラル）が出るまで小節をまたいで有効になる","同じ小節内でも、音符が並ぶたびに毎回臨時記号を書き直す必要がある"],
+        "explanation": "臨時記号は①オクターブ上下には影響しない、②その位置の音符にだけ有効、③その小節内は有効で繰り返し書かなくてよい、の3つの規則を持ちます。"
+      },
+      {
+        "prompt": "理論的な理由で白鍵を変化記号で表すとき、【 E♯ 】および【 C♭ 】とエンハーモニック（異名同音）になる白鍵の組み合わせはどれ？",
+        "correct": "E♯ ＝ F ／ C♭ ＝ B",
+        "distractors": ["E♯ ＝ E ／ C♭ ＝ C","E♯ ＝ G♭ ／ C♭ ＝ A♯","E♯ ＝ D♯ ／ C♭ ＝ D♭"],
+        "explanation": "EとF、BとCの間には黒鍵がないため、Eから鍵盤1個分上の「E♯」は白鍵の「F」、Cから鍵盤1個分下の「C♭」は白鍵の「B」と同じ鍵盤を指します。"
+      },
+      {
+        "prompt": "ダブルシャープ（鍵盤2個分上）とダブルフラット（鍵盤2個分下）について、【 F𝄪 】と【 B𝄫 】が指す鍵盤の組み合わせはどれ？",
+        "correct": "F𝄪 ＝ G ／ B𝄫 ＝ A",
+        "distractors": ["F𝄪 ＝ F♯ ／ B𝄫 ＝ B♭","F𝄪 ＝ G♯ ／ B𝄫 ＝ A♭","F𝄪 ＝ A ／ B𝄫 ＝ G"],
+        "explanation": "Fから鍵盤2個分（全音）上がると白鍵の「G」、Bから鍵盤2個分（全音）下がると白鍵の「A」になります。"
+      },
+      {
+        "prompt": "調号が使われている楽曲で、音符に臨時記号（♯・♭・♮）が付いている場合、音楽理論上どのような状態を示しているか？",
+        "correct": "Major Scale（またはDiatonic Chord）から一時的に外れている・転調している状態",
+        "distractors": ["通常のメジャースケールの範囲内で最も安定している基本状態","調号の効力を強めるための強調記号であり、スケール内の音であることを示す","必ず短調（マイナーキー）へ完全に転調したことを示す"],
+        "explanation": "通常の音楽状態（メジャースケール内）では臨時記号は使われません。臨時記号の出現は一時的な転調やスケール外（Non-Diatonic）への変化を示します。"
+      }
+    ],
+    "major_scale_rules": [
+      {
+        "prompt": "調号とKeyの規則的な関係において、♯系と♭系をそれぞれ支配しているインターバルと最初に変化記号が付く場所はどれ？",
+        "correct": "♯系：P5が支配（最初は F）／ ♭系：P4が支配（最初は B）",
+        "distractors": ["♯系：P4が支配（最初は B）／ ♭系：P5が支配（最初は F）","♯系：M3が支配（最初は C）／ ♭系：m3が支配（最初は A）","♯系：P5が支配（最初は G）／ ♭系：P4が支配（最初は F）"],
+        "explanation": "♯系は「P5」と「最初はF（F-C-G-D-A-E-B）」、♭系は「P4」と「最初はB（B-E-A-D-G-C-F）」を覚えるだけで全調を導けます。"
+      },
+      {
+        "prompt": "見た目上15個存在するMajor Scaleが、実際には「全12調」となる理由（異名同音調3組）はどれ？",
+        "correct": "【B ＝ C♭】【F♯ ＝ G♭】【C♯ ＝ D♭】の3組が異名同音調として重なるため",
+        "distractors": ["【E ＝ F♭】【B ＝ C♭】【F♯ ＝ G♭】の3組が異名同音調として重なるため","【C♯ ＝ D♭】【D♯ ＝ E♭】【G♯ ＝ A♭】の3組が異名同音調として重なるため","♯系と♭系でそれぞれ使われない調が3つずつ存在するため"],
+        "explanation": "B/C♭、F♯/G♭、C♯/D♭の3組が同じ鍵盤の並びになるため、全15通りは実質全12調になります。"
+      },
+      {
+        "prompt": "3度堆積（R・3・5・7）でコードネームを作る際、「書かない（省略する）」インターバルの組み合わせはどれ？",
+        "correct": "3度が【M3】、5度が【P5】のとき",
+        "distractors": ["3度が【m3】、5度が【o5】のとき","3度が【M3】、7度が【M7】のとき","5度が【P5】、7度が【m7】のとき"],
+        "explanation": "大文字のルート音だけで [R + M3 + P5] を表すため、M3とP5はコードネームに書き記しません。"
+      },
+      {
+        "prompt": "Diatonic 7th Chord（D7C）を相対度数表記でⅠ〜Ⅶまで順番に並べたものはどれ？",
+        "correct": "Ⅰ△7 ― Ⅱm7 ― Ⅲm7 ― Ⅳ△7 ― Ⅴ7 ― Ⅵm7 ― Ⅶø7",
+        "distractors": ["Ⅰ△7 ― Ⅱm7 ― Ⅲm7 ― Ⅳ7 ― Ⅴ△7 ― Ⅵm7 ― Ⅶø7","Ⅰ7 ― Ⅱm7 ― Ⅲm7 ― Ⅳ△7 ― Ⅴ7 ― Ⅵm7 ― Ⅶdim7","Ⅰ△7 ― Ⅱ7 ― Ⅲm7 ― Ⅳ△7 ― Ⅴ7 ― Ⅵm7 ― Ⅶø7"],
+        "explanation": "メジャースケール上の3度堆積で作られるD7Cは、Ⅰ△7 / Ⅱm7 / Ⅲm7 / Ⅳ△7 / Ⅴ7 / Ⅵm7 / Ⅶø7 の並びになります。"
+      }
+    ],
+    "progression_rules": [
+      {
+        "prompt": "循環コードの基本形「Ⅰ – Ⅵ – Ⅳ[Ⅱ] – Ⅴ」における、サブドミナント代理（Ⅳ と Ⅱ）の進行ルールはどれ？",
+        "correct": "Ⅳ → Ⅱ には自然に進行できるが、Ⅱ → Ⅳ は引っかかる感覚が生まれ進みづらい",
+        "distractors": ["Ⅱ → Ⅳ には自然に進行できるが、Ⅳ → Ⅱ は不協和になり進みづらい","Ⅳ と Ⅱ は完全等価なため、どちらの順番で並べても全く同じ進行感になる","循環コードでは必ず Ⅱ を先に置き、その後に Ⅳ を配置しなければならない"],
+        "explanation": "Ⅳ（F△7）と Ⅱ（Dm7）はほぼ等価値ですが、Ⅳ→Ⅱ にはスムーズに進行でき、逆の Ⅱ→Ⅳ は進みにくく引っかかる感覚が生まれます。"
+      },
+      {
+        "prompt": "循環コード変化形2「Ⅳ[Ⅱ] – Ⅴ – Ⅰ[Ⅲ] – Ⅵ」の特徴と、Ⅰ の代わりに Ⅲ を用いる際の注意点はどれ？",
+        "correct": "サビによく使われる「サブドミナントスタート」であり、Ⅰ と Ⅲ は等価ではなく次のコードとの関係性で変換可能",
+        "distractors": ["エンディング専用の「ドミナントスタート」であり、Ⅰ と Ⅲ は完全に等価である","Aメロ専用の「トニックスタート」であり、Ⅴ の後には必ず Ⅰ しか置けない","短調専用の進行であり、Ⅳ の後には必ず Ⅱ へ進行しなければならない"],
+        "explanation": "Ⅳ(Ⅱ)スタートはサビ定番のサブドミナントスタートです。Ⅰの位置にⅢを使えますが、等価ではなく次のコードとの関係性で変換可能です。"
+      },
+      {
+        "prompt": "Diatonic上の4つの基礎進行のうち、完全4度上行（例：Ⅲ → Ⅵ）を指し最も重要とされるものはどれ？",
+        "correct": "Diatonic dominant motion（P4進行）",
+        "distractors": ["Scale tone motion（上下2度進行）","Functional motion（上下3度及び5度進行）","Resistive motion（抵抗感のある進行）"],
+        "explanation": "完全4度上行は「Diatonic dominant motion（P4進行）」と呼ばれ、コード進行で最も多用されます。",
+        "svgType": "motion_overview"
+      },
+      {
+        "prompt": "7つのダイアトニックコードをすべて【P4進行】の連鎖順に並べたものはどれ？",
+        "correct": "Ⅶø7 ― Ⅲm7 ― Ⅵm7 ― Ⅱm7 ― Ⅴ7 ― Ⅰ△7 ― Ⅳ△7（B – E – A – D – G – C – F）",
+        "distractors": ["Ⅰ△7 ― Ⅱm7 ― Ⅲm7 ― Ⅳ△7 ― Ⅴ7 ― Ⅵm7 ― Ⅶø7（C – D – E – F – G – A – B）","Ⅰ△7 ― Ⅴ7 ― Ⅱm7 ― Ⅵm7 ― Ⅲm7 ― Ⅶø7 ― Ⅳ△7（C – G – D – A – E – B – F）","Ⅳ△7 ― Ⅰ△7 ― Ⅴ7 ― Ⅱm7 ― Ⅵm7 ― Ⅲm7 ― Ⅶø7（F – C – G – D – A – E – B）"],
+        "explanation": "P4進行の連鎖は「Ⅶ(B)→Ⅲ(E)→Ⅵ(A)→Ⅱ(D)→Ⅴ(G)→Ⅰ(C)→Ⅳ(F)」になります。"
+      }
+    ],
+    "dominant_motion": [
+      {
+        "prompt": "「Dominant motion」の【狭義】と【広義】の定義はどれ？",
+        "correct": "狭義：V7 ― I（Diatonic 7th chord上）／ 広義：完全四度進行（コードは一般化される）",
+        "distractors": ["狭義：完全四度進行全般 ／ 広義：V7 ― I の終止形のみ","狭義：IV△7 ― I ／ 広義：上下2度進行全般","狭義：VIIø7 ― I ／ 広義：短3度上行進行全般"],
+        "explanation": "D7C上の「V7 → I」が狭義、Rootの動き（P4上行）に着目して一般化したものが広義のDominant motionです。",
+        "audioButtons": [{ "label": "▶ 狭義の Dominant motion（G7 → C）", "steps": [{ "rootMidi": 55, "intervals": [0,4,7,10] },{ "rootMidi": 48, "intervals": [0,4,7] }] }]
+      },
+      {
+        "prompt": "トライトーンが解決を求める先のインターバルと、P4・P5では解決感が生まれない理由はどれ？",
+        "correct": "2音が反対方向に半音ずつ動き【M3】へ解決する（P4・P5は無機質で感情に訴えないため）",
+        "distractors": ["2音が同じ方向に全音ずつ動き【P5】へ解決する（M3は終止感がないため）","2音が反対方向に全音ずつ動き【m3】へ解決する（M3は不協和になるため）","2音が同じ方向に半音ずつ動き【o5】へ解決する（P4は半音階に含まれないため）"],
+        "explanation": "トライトーン（半音数6）は2音が逆向きに半音移動し、心地よく落ち着く「M3（または転回のm6）」に解決します。",
+        "svgType": "tritone_resolve",
+        "audioButtons": [{ "label": "▶ トライトーン(B-F) → M3(C-E) 解決", "steps": [{ "rootMidi": 59, "intervals": [0,6] },{ "rootMidi": 60, "intervals": [0,4] }] }]
+      },
+      {
+        "prompt": "「Ⅴ7」と「Ⅶø7」を比べたとき、Ⅶø7 → Ⅰ が不自然に聞こえる原因と、Ⅶø7 が必ず進む先はどれ？",
+        "correct": "異常インターバル「o5」を含みMajor scaleから離脱するため、Ⅰではなく【Ⅲ7】へ必ず進行する",
+        "distractors": ["異常インターバル「+5」を含むため、Ⅰではなく【Ⅳ△7】へ必ず進行する","トライトーンを含まないため終止力が弱く、【Ⅱm7】へ必ず進行する","M3を2つ含むため明るすぎてしまい、【Ⅵm7】へ直接解決する"],
+        "explanation": "Ⅶø7（R+m3+o5+m7）は異常インターバル「o5」を含むためMajor scaleから離脱し、Ⅲm7を強化した「Ⅲ7（CキーならE7）」へ必ず進行します。",
+        "audioButtons": [
+          { "label": "▶ 不自然な解決（Bø7 → C）", "steps": [{ "rootMidi": 59, "intervals": [0,3,6,10] },{ "rootMidi": 48, "intervals": [0,4,7] }] },
+          { "label": "▶ 正しい進行（Bø7 → E7 → Am7）", "steps": [{ "rootMidi": 59, "intervals": [0,3,6,10] },{ "rootMidi": 52, "intervals": [0,4,7,10] },{ "rootMidi": 57, "intervals": [0,3,7,10] }] }
+        ]
+      }
+    ],
+    "scale_tone_motion": [
+      {
+        "prompt": "V7（例：G7）からトライトーンを無くして作られるバリエーションコード 3種類と、その変形方法の組み合わせはどれ？",
+        "correct": "V6（m7を下にずらす）／ Vsus47（M3を上にずらす）／ I/V（M3とm7を同時にずらす）",
+        "distractors": ["Vm7（M3を下にずらす）／ Vdim7（P5を下にずらす）／ Vaug（P5を上にずらす）","V△7（m7を上にずらす）／ Vø7（M3とP5を下にずらす）／ IV/V（Rを上にずらす）","Vm6（m7を半音下にずらす）／ Vsus2（M3を下にずらす）／ II/V（P5を上にずらす）"],
+        "explanation": "G7(G-B-D-F)のトライトーン(B-F)を解消するため、G6 / Gsus47 / C/G(Gsus46) の3つが作れます。",
+        "svgType": "variation_chart",
+        "audioButtons": [{ "label": "▶ G7 → G6 → Gsus47 → C/G を聴き比べ", "steps": [{ "rootMidi": 55, "intervals": [0,4,7,10] },{ "rootMidi": 55, "intervals": [0,4,7,9] },{ "rootMidi": 55, "intervals": [0,5,7,10] },{ "rootMidi": 55, "intervals": [0,5,7,9] }] }]
+      },
+      {
+        "prompt": "【6コード】のインターバル構造と、「G6」と「Em7」の音楽理論上の扱いとして正しいものはどれ？",
+        "correct": "トライアドに「M6」を足したコード（m6ではない）。G6とEm7は構成音が同じでもルート(Bass)が異なるため別コードである",
+        "distractors": ["トライアドに「m6」を足したコード。G6とEm7は構成音が同じなので完全に同一コードである","7thコードに「M6」を足したコード。ルート音に関係なく常にEm7として扱う","トライアドから5thを省いて「M6」を足したコード。マイナーコードには6thを付けられない"],
+        "explanation": "トライアド＋M6が6コードです。G6とEm7は構成音が同じでもBassが異なるため別コードとして扱います。"
+      },
+      {
+        "prompt": "【sus4コード（掛留音）】の成り立ちと、D7Cにおける活用ルールとして正しいものはどれ？",
+        "correct": "前のコードの「m7」が引きずられて持ち越された音（P4）で、本来のM3へ解決する。VIIø7の進行先であるIII7にも使える（IIIsus47）",
+        "distractors": ["次のコードの「M7」を先取りした音で、M3からP4へ上行して終止する","Isus4△7 は最も安定して美しい響きになるため、どの流派でも最優先で推奨されている","sus4はトライトーンを作るためのコードであり、M3へ解決することは禁止されている"],
+        "explanation": "Dm7→Gsus47→G7→Csus4→C のように前のコードのm7が持ち越されて解決が遅れる感覚を生みます。",
+        "audioButtons": [{ "label": "▶ 掛留音の連鎖（Dm7→Gsus47→G7→Csus4→C）", "steps": [{ "rootMidi": 50, "intervals": [0,3,7,10] },{ "rootMidi": 55, "intervals": [0,5,7,10] },{ "rootMidi": 55, "intervals": [0,4,7,10] },{ "rootMidi": 48, "intervals": [0,5,7] },{ "rootMidi": 48, "intervals": [0,4,7] }] }]
+      },
+      {
+        "prompt": "【スケールトーンモーション下降形】（カノン進行のベース変化）の正しいコード進行の並びはどれ？",
+        "correct": "Ⅰ ― Ⅴ/Ⅶ ― Ⅵm7 ― Ⅴ6 ― Ⅳ△7 ― Ⅲm7 ― Ⅱm7 ― Ⅴsus47 V7",
+        "distractors": ["Ⅰ ― Ⅶø7 ― Ⅵm7 ― Ⅴ7 ― Ⅳ△7 ― Ⅲm7 ― Ⅱm7 ― Ⅰ△7","Ⅰ ― Ⅴ7 ― Ⅵm7 ― Ⅲm7 ― Ⅳ△7 ― Ⅰ ― Ⅳ△7 ― Ⅴ7","Ⅵm ― Ⅴ6 ― Ⅳ△7 ― Ⅲm7 ― Ⅱm7 ― Ⅰ△7 ― Ⅶø7 ― Ⅲ7"],
+        "explanation": "Cキーでは「C–G/B–Am7–G6–F△7–Em7–Dm7–Gsus47 G7」となり、ベース音が順次下降するヒット曲定番進行です。",
+        "audioButtons": [{ "label": "▶ スケールトーンモーション下降形（Key of C）", "steps": [{ "rootMidi": 48, "intervals": [0,4,7] },{ "rootMidi": 47, "intervals": [0,3,8] },{ "rootMidi": 45, "intervals": [0,3,7,10] },{ "rootMidi": 43, "intervals": [0,4,7,9] },{ "rootMidi": 41, "intervals": [0,4,7,11] },{ "rootMidi": 40, "intervals": [0,3,7,10] },{ "rootMidi": 38, "intervals": [0,3,7,10] },{ "rootMidi": 43, "intervals": [0,5,7,10] }] }]
+      },
+      {
+        "prompt": "実践エチュード『etude DDM & STM』のサビ直前に置かれている【 Bø7 → E7sus4 → E7 】の理論的役割はどれ？",
+        "correct": "Bø7(Ⅶø7) の絶対進行先である E7(Ⅲ7) へ進む際、掛留音（sus4）を挟んで解決を遅らせ、サビへの推進力を高めている",
+        "distractors": ["Bø7 のトライトーンを消すために E7sus4 へ変形し、そのまま C△7 へ直接解決している","サブドミナント終止を作るために、あえて E7sus4 で転調をキャンセルしている","カノン進行のベースラインを再現するために、ルート音を半音ずつ下げている"],
+        "explanation": "Ⅶø7(Bø7)→Ⅲsus47(E7sus4)→Ⅲ7(E7) の形で解決を遅らせ、ドラマチックな盛り上がりを演出します。",
+        "audioButtons": [{ "label": "▶ Bø7 → E7sus4 → E7 → F△7（Sabi導入）", "steps": [{ "rootMidi": 47, "intervals": [0,3,6,10] },{ "rootMidi": 52, "intervals": [0,5,7,10] },{ "rootMidi": 52, "intervals": [0,4,7,10] },{ "rootMidi": 53, "intervals": [0,4,7,11] }] }]
+      }
+    ],
+    "functional_motion": [
+      {
+        "prompt": "Function（T・S・D）の「最も自然な流れ」と、「抵抗感を生みロック等に多く使われる流れ（ブレーキ効果）」はどれ？",
+        "correct": "自然：T→S / S→D / D→T ／ 抵抗感：T→D / S→T / D→S",
+        "distractors": ["自然：T→D / S→T / D→S ／ 抵抗感：T→S / S→D / D→T","自然：T→T / S→S / D→D ／ 抵抗感：T→S / D→T のみ","自然：D→S / S→T ／ 抵抗感：同機能への進行（T→T など）"],
+        "explanation": "T→S→D→T が最も自然な流れです。逆向きの T→D / S→T / D→S は進行にブレーキをかけて新鮮な感情を生む効果があり、ロックで多用されます。",
+        "svgType": "function_cycle"
+      },
+      {
+        "prompt": "Diatonic 7th chord の Function 割り当て（メジャー1つ・マイナー2つ）として正しい並びはどれ？",
+        "correct": "Ⅰ△7=T / Ⅱm7=SD / Ⅲm7=DT / Ⅳ△7=S / Ⅴ7=D / Ⅵm7=TS / Ⅶø7=SD",
+        "distractors": ["Ⅰ△7=T / Ⅱm7=TS / Ⅲm7=SD / Ⅳ△7=S / Ⅴ7=D / Ⅵm7=DT / Ⅶø7=D","Ⅰ△7=TS / Ⅱm7=S / Ⅲm7=T / Ⅳ△7=SD / Ⅴ7=D / Ⅵm7=T / Ⅶø7=DT","Ⅰ△7=T / Ⅱm7=S / Ⅲm7=T / Ⅳ△7=S / Ⅴ7=D / Ⅵm7=T / Ⅶø7=D"],
+        "explanation": "メジャー系（Ⅰ=T, Ⅳ=S, Ⅴ=D）は1つ、マイナー系（Ⅱm7=SD, Ⅲm7=DT, Ⅵm7=TS, Ⅶø7=SD）は2つのFunctionを持ちます。"
+      },
+      {
+        "prompt": "上下3度及び5度進行を進行しやすさで分類したとき、「Functional」「Resistive」「ニュートラル」の対応はどれ？",
+        "correct": "Functional：3度下進行 ／ Resistive：3度上 ＆ メジャー絡みの5度進行 ／ ニュートラル：マイナーコードの5度進行",
+        "distractors": ["Functional：3度上進行 ／ Resistive：3度下進行 ／ ニュートラル：メジャーコードの5度進行","Functional：5度上進行すべて ／ Resistive：3度下進行すべて ／ ニュートラル：3度上進行","Functional：上下2度進行 ／ Resistive：完全4度進行 ／ ニュートラル：3度下進行"],
+        "explanation": "3度下進行（◎/○）がFunctional、3度上やメジャー絡みの5度進行（▲/✕）がResistive、マイナー同士の5度進行（△）がニュートラルです。"
+      },
+      {
+        "prompt": "循環コード（Ⅰ → Ⅵ → Ⅳ → Ⅴ → Ⅰ）に含まれるモーションの並びと、Function（機能）の推移はどれ？",
+        "correct": "モーション：Functional → Functional → Scale tone → Diatonic dominant ／ Function：T → TS → S → D",
+        "distractors": ["モーション：Scale tone → Resistive → Functional → Scale tone ／ Function：T → D → S → T","モーション：Diatonic dominant のみで構成 ／ Function：T → S → D → S","モーション：Resistive → Functional → Diatonic dominant → Scale tone ／ Function：T → DT → S → D"],
+        "explanation": "循環コードは「Ⅰ→Ⅵ(Functional)」「Ⅵ→Ⅳ(Functional)」「Ⅳ→Ⅴ(Scale tone)」「Ⅴ→Ⅰ(Diatonic dominant)」が連動し、Functionは T→TS→S→D となります。",
+        "svgType": "circulation_function"
+      }
+    ],
+    "out_modulation": [
+      {
+        "prompt": "【ドミナントコード】の定義（必須の構成音と5thの扱い）として正しいものはどれ？",
+        "correct": "M3–m7のトライトーンを構成音として持つコード。5thは何でもよく（P5 / +5 / o5）、存在しなくても構わない",
+        "distractors": ["m3–o5のトライトーンを持つコードであり、5thは必ずo5でなければならない","R–P5–M7を持つコードであり、3rdは省略してもトライトーンが維持される","必ずR・M3・P5・m7の4音すべてを鳴らさなければドミナントコードにならない"],
+        "explanation": "ドミナントコードの本質は「M3–m7のトライトーン」を持ってP4進行する点にあります。5thはP5/+5/o5のどれでもよく省略も可能です。"
+      },
+      {
+        "prompt": "III7専用スケール【HmP5b (Phrygian♯3)】から導かれる3つの特徴的なコード展開はどれ？",
+        "correct": "①Esus47（M3と11th共存） ②E+7（M3共存下で♭13を+5扱い） ③上部4和音＝o7（♭9がテンションとなるため）",
+        "distractors": ["①Em6（m3と13th共存） ②E△7（M7が存在） ③上部4和音＝△7","①Esus2（9thが存在） ②Eø7（o5が存在） ③上部4和音＝m7","①Em7♭5（m3とo5共存） ②E6（13thが存在） ③上部4和音＝7sus4"],
+        "explanation": "HmP5bはEsus47、E+7、上部4和音o7（G♯o7）の3つが導かれるIII7専用スケールです。",
+        "svgType": "hmp5b_compare",
+        "audioButtons": [{ "label": "▶ Esus47 → E7 → E+7 → E7(♭9) を聴き比べ", "steps": [{ "rootMidi": 52, "intervals": [0,5,7,10] },{ "rootMidi": 52, "intervals": [0,4,7,10] },{ "rootMidi": 52, "intervals": [0,4,8,10] },{ "rootMidi": 52, "intervals": [0,4,7,10,13] }] }]
+      },
+      {
+        "prompt": "【Diminished 7th chord (o7)】の構成インターバルと、E7(♭9)の上部4和音（G♯o7）の正しい性質はどれ？",
+        "correct": "R + m3 + o5 + o7。すべてm3等間隔の対称形なので転回しても構造が変わらず「G♯o7 ＝ Bo7 ＝ Do7 ＝ Fo7」はすべて同じコード",
+        "distractors": ["R + m3 + o5 + m7。ルートが変わると全く別のコードになり、転回形は使用できない","R + M3 + +5 + M7。すべてM3等間隔の対称形なので3種類の転回形を持つ","R + m3 + P5 + o7。経過和音としては使えず、常にトニック終止に使う"],
+        "explanation": "o7（dim7）は短3度等間隔の対称形のため、G♯o7＝Bo7＝Do7＝Fo7 のように全転回形が同一コードになります。",
+        "audioButtons": [{ "label": "▶ G♯o7 → Bo7 → Do7 → Fo7（同一構造）", "steps": [{ "rootMidi": 56, "intervals": [0,3,6,9] },{ "rootMidi": 59, "intervals": [0,3,6,9] },{ "rootMidi": 62, "intervals": [0,3,6,9] },{ "rootMidi": 65, "intervals": [0,3,6,9] }] }]
+      },
+      {
+        "prompt": "「転調」「移調」「アウト」の区別、および「マクロ転調」と「ミクロ転調」のテクニック的な関係はどれ？",
+        "correct": "転調＝一時的な離脱（元のKeyに戻る）／ 移調＝戻らない。ミクロ転調の技法はマクロ転調へ転用できるが、逆は不可能",
+        "distractors": ["転調＝元のKeyに戻らない ／ 移調＝一時的な離脱。マクロ転調の技法はミクロ転調へ自由に転用できる","アウト＝明確に調号を書き換えた状態。ミクロとマクロは相互に転用可能である","魅力的な曲を作るためには、サビごとに必ずマクロ転調を入れなければならない"],
+        "explanation": "転調は元のKeyに戻る一時的離脱、移調は戻らない移動です。ミクロ転調→マクロ転調は転用できますが逆はできません。"
+      }
+    ],
+    "tension_resolve": [
+      {
+        "prompt": "メロディの「解決（Resolve）」の定義、およびアボイドノート・ノンスケールトーンの存在ルールとして【正しい】ものはどれ？",
+        "correct": "アプローチトーンがセンタートーンへ「上下半音、またはスケール上の全音」で移動すること。アボイド・ノンスケールトーンはアプローチトーンでしか存在できない",
+        "distractors": ["センタートーンがアプローチトーンへ完全4度で跳躍すること。ノンスケールトーンもセンタートーンとして自由に伸ばせる","スケール外であっても全音で移動すれば必ず解決になる。アボイドノートは単独でセンタートーンとして存在できる","半音移動は解決とは認められず、スケール上の全音移動だけが解決と定義される"],
+        "explanation": "解決は「上下半音、またはスケール上の全音」での移動です。アボイド・ノンスケールトーンはアプローチトーンでしか存在できず、ノンスケールトーンからは全音で解決できません。"
+      },
+      {
+        "prompt": "C△7（Ionian）でセンタートーンを M3（E）にしたときの4パターン（①D→E ②D♯→E ③F→E ④F♯→E）のうち、「Tension resolve」と「不適格」の組み合わせはどれ？",
+        "correct": "Tension resolve＝① 9th(D)→M3(E) ／ 不適格＝④ ♯11th(F♯)→M3(E)（スケール外の全音）",
+        "distractors": ["Tension resolve＝② ♯9th(D♯)→M3(E) ／ 不適格＝③ 11th(F)→M3(E)","Tension resolve＝③ 11th(F)→M3(E) ／ 不適格＝② ♯9th(D♯)→M3(E)","Tension resolve＝④ ♯11th(F♯)→M3(E) ／ 不適格＝① 9th(D)→M3(E)"],
+        "explanation": "①はスケールのテンションから全音で解決する「Tension resolve」、②③は半音解決、④はスケール外の全音位置のため不適格です。",
+        "svgType": "tension_resolve_ex",
+        "resolveButtons": [
+          { "label":"▶ ① 9th(D)→M3(E) [Tension resolve]", "chordRoot":48, "chordIv":[0,4,7,11], "app":62, "cen":64 },
+          { "label":"▶ ② ♯9th(D♯)→M3(E) [半音解決OK]",    "chordRoot":48, "chordIv":[0,4,7,11], "app":63, "cen":64 },
+          { "label":"▶ ③ 11th(F)→M3(E) [アボイド解決OK]", "chordRoot":48, "chordIv":[0,4,7,11], "app":65, "cen":64 },
+          { "label":"▶ ④ ♯11th(F♯)→M3(E) [不適格NG]",     "chordRoot":48, "chordIv":[0,4,7,11], "app":66, "cen":64 }
+        ]
+      },
+      {
+        "prompt": "Major scale I〜VII のテンションリゾルブ一覧において、9th・11th・13th 以外に【△7th】からも解決パターンが用意されている2つのスケールはどれ？",
+        "correct": "Ⅰ：Ionian（C△7） と Ⅳ：Lydian（F△7）",
+        "distractors": ["Ⅱ：Dorian（Dm7） と Ⅵ：Aeolian（Am7）","Ⅲ：Phrygian（Em7） と Ⅶ：Locrian（Bø7）","Ⅴ：Mixo-lydian（G7） と Ⅱ：Dorian（Dm7）"],
+        "explanation": "Ionian（C△7）と Lydian（F△7）のメジャー7th系スケールでは、△7thからの解決フレーズもメロディ構築に有効です。",
+        "resolveButtons": [
+          { "label":"▶ Ionian △7th(B) → R(C) を試聴", "chordRoot":48, "chordIv":[0,4,7,11], "app":71, "cen":72 },
+          { "label":"▶ Lydian ♯11th(B) → P5(C) を試聴", "chordRoot":53, "chordIv":[0,4,7,11], "app":71, "cen":72 }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>新標準音楽理論1 ＆ イヤートレーニング</title>
+<meta name="description" content="インターバル・聴音・読譜・コード＆スケール・コード進行・転調とテンションリゾルブを網羅した音楽理論1トレーニングWebアプリ">
+<meta property="og:title" content="新標準音楽理論1 ＆ イヤートレーニング">
+<meta property="og:description" content="全12モード＋総合テスト15問で音楽理論1とイヤートレーニングを演習できます。">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #111318;
+    --surface: #1b1e27;
+    --surface-hover: #242836;
+    --border: #2e3344;
+    --text: #f2f4fa;
+    --text-sub: #959bb0;
+    --accent: #5b8cff;
+    --green: #2ecc71;
+    --red: #ff5c6c;
+    --amber: #f5a623;
+    --purple: #a777ff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo { font-weight: 800; font-size: 1rem; letter-spacing: 0.04em; display: flex; align-items: center; gap: 8px; }
+  .logo span { background: var(--accent); color: #fff; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; }
+  .btn-home { background: transparent; border: 1px solid var(--border); color: var(--text-sub); padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+
+  main { flex: 1; width: 100%; max-width: 700px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; }
+  .hidden { display: none !important; }
+
+  /* Loading / Error Box */
+  .status-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; margin-top: 24px; }
+  .status-box code { background: #0d0f14; padding: 2px 6px; border-radius: 4px; color: #93c5fd; font-size: 0.85em; }
+
+  /* Home Screen */
+  .hero-box { background: linear-gradient(135deg, #1d2338 0%, #161922 100%); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .hero-box h1 { font-size: 1.15rem; margin-bottom: 4px; }
+  .hero-box p { font-size: 0.82rem; color: var(--text-sub); margin-bottom: 12px; }
+
+  .sound-check-bar { display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.28); padding: 10px 12px; border-radius: 8px; gap: 8px; margin-bottom: 10px; }
+  .sound-status { font-size: 0.78rem; color: var(--text-sub); }
+  .btn-test-sound { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+
+  .btn-exam { width: 100%; background: linear-gradient(90deg, #5b8cff, #8c6bff); color: #fff; border: none; padding: 12px 16px; border-radius: 10px; font-weight: 800; font-size: 0.94rem; cursor: pointer; text-align: center; }
+  .btn-exam:hover { filter: brightness(1.06); }
+
+  .section-label { font-size: 0.76rem; font-weight: 800; color: var(--text-sub); letter-spacing: 0.06em; margin: 14px 0 8px; text-transform: uppercase; }
+
+  .mode-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 540px) { .mode-grid { grid-template-columns: 1fr 1fr; } }
+
+  .mode-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: left; cursor: pointer; transition: border-color 0.12s, background 0.12s; display: flex; flex-direction: column; gap: 6px; }
+  .mode-card:hover, .mode-card:active { border-color: var(--accent); background: var(--surface-hover); }
+  .badge-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .badge { font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+  .badge-theory { background: rgba(91,140,255,0.2); color: #8ab0ff; }
+  .badge-ear { background: rgba(167,119,255,0.2); color: #c7a6ff; }
+  .badge-score { background: rgba(46,204,113,0.2); color: #6ee7a0; }
+  .badge-drill { background: rgba(245,166,35,0.2); color: #f8c46c; }
+  .badge-core { background: rgba(255,92,108,0.22); color: #ff9aa4; }
+  .mode-title { font-size: 0.98rem; font-weight: 700; color: var(--text); }
+  .mode-desc { font-size: 0.77rem; color: var(--text-sub); }
+
+  /* Sub-mode / Settings bar */
+  .submode-bar { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+  .submode-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text-sub); padding: 6px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+  .submode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Quiz Screen */
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.82rem; color: var(--text-sub); }
+  .progress-track { width: 100%; height: 6px; background: var(--surface); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+  .question-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .question-category { font-size: 0.74rem; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+  .question-text { font-size: 1.02rem; font-weight: 700; white-space: pre-line; }
+
+  /* Audio Controls */
+  .audio-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-play { background: var(--purple); color: #fff; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 0.83rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-play:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-secondary { background: var(--surface-hover); color: var(--text); border: 1px solid var(--border); padding: 9px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; }
+
+  /* Rhythm Grid */
+  .rhythm-container { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .beat-indicator-row { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; margin-bottom: 4px; }
+  .beat-dot { height: 6px; background: var(--border); border-radius: 2px; }
+  .beat-dot.active { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+  .bar-block { background: rgba(0,0,0,0.25); padding: 8px; border-radius: 8px; border: 1px solid var(--border); }
+  .bar-label { font-size: 0.72rem; color: var(--text-sub); margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .step-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; }
+  .step-cell { height: 36px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--text-sub); user-select: none; }
+  .step-cell:nth-child(4n + 1) { border-left: 2px solid #5c637a; background: #222530; }
+  .step-cell.selected { background: var(--accent); border-color: #8ab0ff; color: #fff; font-weight: 700; }
+  .step-cell.correct-hit { background: var(--green) !important; border-color: #fff !important; color: #0b2415 !important; }
+  .step-cell.missed-hit { background: var(--amber) !important; border-color: #fff !important; color: #241700 !important; }
+  .step-cell.wrong-hit { background: var(--red) !important; border-color: #fff !important; color: #fff !important; }
+
+  /* Score SVG Area */
+  .score-canvas { background: #f8f9fc; border-radius: 8px; padding: 8px; margin-top: 12px; display: flex; justify-content: center; align-items: center; overflow-x: auto; }
+
+  /* Options Grid */
+  .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: auto; }
+  @media (min-width: 480px) { .options-grid.two-col { grid-template-columns: 1fr 1fr; } }
+  .option-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; text-align: left; cursor: pointer; transition: all 0.12s; }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-hover); }
+  .option-btn.correct { background: rgba(46,204,113,0.2); border-color: var(--green); color: #7ef2ad; }
+  .option-btn.wrong { background: rgba(255,92,108,0.2); border-color: var(--red); color: #ff9aa4; }
+  .btn-submit-rhythm { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 10px; }
+
+  /* Feedback Banner */
+  .feedback-box { margin-top: 14px; padding: 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+  .feedback-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 6px; }
+  .feedback-title.ok { color: var(--green); }
+  .feedback-title.ng { color: var(--red); }
+  .feedback-desc { font-size: 0.84rem; color: var(--text-sub); margin-bottom: 12px; line-height: 1.65; }
+  .inv-tip { margin-top: 8px; padding: 8px 10px; background: rgba(91,140,255,0.12); border-left: 3px solid var(--accent); border-radius: 4px; color: #cfe0ff; font-size: 0.8rem; }
+  .btn-next { width: 100%; background: var(--text); color: var(--bg); border: none; padding: 12px; border-radius: 8px; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
+
+  /* Result Screen & FB Form */
+  .result-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+  .score-big { font-size: 2.6rem; font-weight: 900; color: var(--accent); margin: 8px 0; }
+  .review-list { text-align: left; margin: 16px 0; display: flex; flex-direction: column; gap: 8px; }
+  .review-item { background: rgba(0,0,0,0.22); padding: 10px 12px; border-radius: 8px; font-size: 0.82rem; border-left: 3px solid var(--border); }
+  .review-item.ok { border-left-color: var(--green); }
+  .review-item.ng { border-left-color: var(--red); }
+
+  .fb-form-box {
+    background: rgba(0,0,0,0.24);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 14px 0;
+    text-align: left;
+  }
+  .fb-form-title { font-size: 0.85rem; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+  .fb-input, .fb-textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    margin-bottom: 8px;
+  }
+  .fb-input:focus, .fb-textarea:focus { outline: none; border-color: var(--accent); }
+  .fb-textarea { resize: vertical; min-height: 72px; }
+
+  .btn-send-gas { width: 100%; background: var(--accent); color: #fff; border: none; padding: 13px; border-radius: 8px; font-weight: 800; font-size: 0.94rem; cursor: pointer; }
+  .btn-send-gas:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-retry-wrong { width: 100%; background: var(--amber); color: #1f1400; border: none; padding: 13px; border-radius: 10px; font-weight: 800; font-size: 0.94rem; cursor: pointer; margin-bottom: 10px; }
+  .btn-copy { width: 100%; background: var(--surface-hover); color: var(--text); border: 1px solid var(--border); padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MUSIC THEORY 1 <span>STUDIO</span></div>
+  <button id="btn-home" class="btn-home hidden" onclick="goHome()">← モード選択</button>
+</header>
+
+<main>
+  <!-- LOADING / ERROR -->
+  <section id="screen-loading" class="status-box">
+    <p id="loading-msg">問題データ（<code>./data/theory1.json</code>）を読み込んでいます...</p>
+  </section>
+
+  <!-- HOME SCREEN -->
+  <section id="screen-home" class="hidden">
+    <div class="hero-box">
+      <h1>新標準音楽理論1 ＆ イヤートレーニング</h1>
+      <p>音楽理論1の全範囲を12モード＋総合テストで演習できます。聴音・試聴前にテスト音を確認してください。</p>
+      <div class="sound-check-bar">
+        <span id="sound-status" class="sound-status">音声待機中（タップで有効化）</span>
+        <button class="btn-test-sound" onclick="testAudio()">🔊 テスト音</button>
+      </div>
+      <button class="btn-exam" onclick="startQuiz('comprehensive')">🎓 音楽理論1 総合確認テスト（全範囲ランダム15問）</button>
+    </div>
+
+    <div class="section-label">基礎ドリル・読譜・イヤートレーニング</div>
+    <div class="mode-grid">
+      <button class="mode-card" onclick="startQuiz('interval')">
+        <div class="badge-row"><span class="badge badge-theory">理論</span><span class="badge badge-drill">全119問収録</span></div>
+        <div class="mode-title">① インターバル問題集</div>
+        <div class="mode-desc">五線譜・鍵盤半音カウント・転回(Inversion)逆算・全119問ドリル</div>
+      </button>
+
+      <button class="mode-card" onclick="startQuiz('rhythm')">
+        <div class="badge-row"><span class="badge badge-ear">聴音</span><span class="badge badge-drill">BPM変更可</span></div>
+        <div class="mode-title">② リズム（カウベル位置）</div>
+        <div class="mode-desc">4小節×16分割グリッドで鳴った位置を特定</div>
+      </button>
+
+      <button class="mode-card" onclick="startQuiz('chord_ear')">
+        <div class="badge-row"><span class="badge badge-ear">聴音</span></div>
+        <div class="mode-title">③ コード判別（3rd聞き分け）</div>
+        <div class="mode-desc">maj / m / dim / sus4 / sus2 / aug の聴き分け</div>
+      </button>
+
+      <button class="mode-card" onclick="startQuiz('score')">
+        <div class="badge-row"><span class="badge badge-score">読譜</span><span class="badge badge-theory">変化・臨時記号</span></div>
+        <div class="mode-title">④ 楽譜・変化記号・臨時記号</div>
+        <div class="mode-desc">ト音/ヘ音読譜・異名同音(エンハーモニック)・臨時記号ルール・音価</div>
+      </button>
+
+      <button class="mode-card" onclick="startQuiz('major_scale')">
+        <div class="badge-row"><span class="badge badge-theory">理論</span><span class="badge badge-drill">調号・関係調・D7C</span></div>
+        <div class="mode-title">⑤ 調号・Key・関係調・D7C</div>
+        <div class="mode-desc">五線譜の調号判別・P5/P4規則・関係調(属/下属/同主)・D7C相対度数</div>
+      </button>
+
+      <button class="mode-card" onclick="startQuiz('scale_theory')">
+        <div class="badge-row"><span class="badge badge-theory">理論</span><span class="badge badge-ear">響き試聴付き</span></div>
+        <div class="mode-title">⑥ コード＆スケール</div>
+        <div class="mode-desc">Major scale system(I〜VII)五線譜＆3度堆積・テンション＆アボイド法則</div>
+      </button>
+    </div>
+
+    <div class="section-label">コード進行・中心核・離脱・メロディ解決</div>
+    <div class="mode-grid">
+      <button class="mode-card" onclick="startQuiz('progression')">
+        <div class="badge-row"><span class="badge badge-theory">理論</span><span class="badge badge-ear">試聴付き</span></div>
+        <div class="mode-title">⑦ コード進行の初歩</div>
+        <div class="mode-desc">循環コード(基本/変化形/応用)・4種の基礎進行モーション・P4進行連鎖</div>
+      </button>
+
+      <button class="mode-card" onclick="startQuiz('dominant_motion')">
+        <div class="badge-row"><span class="badge badge-core">音楽の中心核</span><span class="badge badge-ear">聴き比べ付き</span></div>
+        <div class="mode-title">⑧ Dominant motion ＆ トライトーン</div>
+        <div class="mode-desc">狭義/広義・トライトーン6組とM3解決・V7 vs Ⅶø7・Ⅶø7→Ⅲ7進行</div>
+      </button>
+
+      <button class="mode-card" onclick="startQuiz('scale_tone_motion')">
+        <div class="badge-row"><span class="badge badge-theory">応用進行</span><span class="badge badge-ear">試聴付き</span></div>
+        <div class="mode-title">⑨ Scale tone motion ＆ 変形コード</div>
+        <div class="mode-desc">トライトーン除去(Ⅴ6/Ⅴsus47/Ⅰ/Ⅴ/Ⅴ/Ⅶ)・6/sus4・下降形＆エチュード</div>
+      </button>
+
+      <button class="mode-card" onclick="startQuiz('functional_motion')">
+        <div class="badge-row"><span class="badge badge-theory">機能的進行</span><span class="badge badge-ear">試聴付き</span></div>
+        <div class="mode-title">⑩ Functional ＆ Resistive motion</div>
+        <div class="mode-desc">Function(T/S/D)とD7C分類・上下3度/5度進行判定・循環コード分解</div>
+      </button>
+
+      <button class="mode-card" onclick="startQuiz('out_modulation')">
+        <div class="badge-row"><span class="badge badge-core">3次元・離脱</span><span class="badge badge-ear">試聴付き</span></div>
+        <div class="mode-title">⑪ III7・HmP5b・dim7・転調と借用</div>
+        <div class="mode-desc">HmP5b(Esus47/E+7/o7)・dim7対称構造・マクロ/ミクロ転調・借用コード</div>
+      </button>
+
+      <button class="mode-card" onclick="startQuiz('tension_resolve')">
+        <div class="badge-row"><span class="badge badge-core">メロディ解決</span><span class="badge badge-ear">伴奏＋旋律試聴</span></div>
+        <div class="mode-title">⑫ Tension resolve ＆ ミクロ転調実践</div>
+        <div class="mode-desc">解決4パターン判定・I〜VII全テンション解決・ミクロ転調進行集(全6例)</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="screen-quiz" class="hidden">
+    <div id="interval-submode-bar" class="submode-bar hidden">
+      <button class="submode-btn active" id="sub-wb-rand" onclick="setIntervalSubmode('wb_rand')">全119問 ランダム(10問)</button>
+      <button class="submode-btn" id="sub-wb-seq" onclick="setIntervalSubmode('wb_seq')">全119問 順番に演習</button>
+      <button class="submode-btn" id="sub-gen" onclick="setIntervalSubmode('gen')">無限自動生成(5問)</button>
+    </div>
+
+    <div id="rhythm-settings-bar" class="submode-bar hidden">
+      <span style="font-size:0.75rem; color:var(--text-sub);">BPM:</span>
+      <button class="submode-btn" id="bpm-85" onclick="setRhythmSetting('bpm', 85)">85</button>
+      <button class="submode-btn active" id="bpm-95" onclick="setRhythmSetting('bpm', 95)">95</button>
+      <button class="submode-btn" id="bpm-110" onclick="setRhythmSetting('bpm', 110)">110</button>
+      <span style="font-size:0.75rem; color:var(--text-sub); margin-left:6px;">カウベル:</span>
+      <button class="submode-btn" id="cb-1" onclick="setRhythmSetting('hits', 1)">1箇所</button>
+      <button class="submode-btn active" id="cb-2" onclick="setRhythmSetting('hits', 2)">2箇所</button>
+    </div>
+
+    <div class="quiz-header">
+      <span id="quiz-mode-label">モード名</span>
+      <span id="quiz-progress-text">1 / 5</span>
+    </div>
+    <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+
+    <div class="question-box">
+      <div id="q-category" class="question-category">CATEGORY</div>
+      <div id="q-text" class="question-text">問題文</div>
+      <div id="q-extra-area"></div>
+    </div>
+
+    <div id="options-area" class="options-grid"></div>
+
+    <div id="feedback-box" class="feedback-box hidden">
+      <div id="feedback-title" class="feedback-title">正解！</div>
+      <div id="feedback-desc" class="feedback-desc">解説文</div>
+      <button id="btn-next" class="btn-next" onclick="nextQuestion()">次の問題へ →</button>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="screen-result" class="hidden">
+    <div class="result-card">
+      <div id="result-mode-title" style="color: var(--text-sub); font-size: 0.9rem;">モード結果</div>
+      <div id="result-score" class="score-big">4 / 5</div>
+      <p style="font-size: 0.85rem; color: var(--text-sub);">お疲れ様でした！感想や気づいた点があればそのまま送信できます。</p>
+
+      <div id="review-list" class="review-list"></div>
+
+      <!-- GAS 直接送信フォーム -->
+      <div id="fb-form-box" class="fb-form-box">
+        <div class="fb-form-title">📩 結果とフィードバックを送信</div>
+        <input type="text" id="fb-name" class="fb-input" placeholder="ニックネーム（任意）">
+        <textarea id="fb-comment" class="fb-textarea" placeholder="難易度・音の聴こえやすさ・UIで迷った点など（任意）"></textarea>
+        <button id="btn-send-gas" class="btn-send-gas" onclick="sendFeedbackToGAS()">📤 結果とFBを送信する</button>
+      </div>
+
+      <button id="btn-retry-wrong" class="btn-retry-wrong hidden" onclick="retryWrongQuestions()">🔁 間違えた問題だけ再挑戦</button>
+      <button id="btn-next-batch" class="btn-next hidden" style="margin-bottom: 10px; background: var(--accent); color: #fff;" onclick="continueWorkbookSeq()">次の10問へ進む →</button>
+      <button class="btn-copy" onclick="copyResult()">📋 結果をテキストコピー（LINE / Discord用）</button>
+      <button class="btn-next" style="background: var(--surface-hover); color: var(--text);" onclick="goHome()">トップへ戻る</button>
+    </div>
+  </section>
+</main>
+
+<script>
+/**
+ * ============================================================================
+ * 1. 設定（GitHub Pages 相対パス対応 ＋ GAS URL）
+ * ============================================================================
+ */
+const DATA_URL = "./data/theory1.json";
+
+// ↓ GASの「ウェブアプリ」URL（https://script.google.com/macros/s/〇〇〇/exec）を貼り付け
+const GAS_URL = "";
+
+const AUDIO_FILES = {
+  clickHigh: "./audio/click_high.mp3",
+  clickLow:  "./audio/click_low.mp3",
+  cowbell:   "./audio/cowbell.mp3",
+  chordDir:  "./audio/chords/",
+  chordExt:  ".mp3"
+};
+
+let DB = null;
+
+async function bootApp() {
+  const savedName = localStorage.getItem("mt1_user_name");
+  if (savedName) document.getElementById("fb-name").value = savedName;
+
+  if (!GAS_URL) {
+    document.getElementById("fb-form-box").classList.add("hidden");
+  }
+
+  try {
+    const res = await fetch(DATA_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    DB = await res.json();
+    document.getElementById("screen-loading").classList.add("hidden");
+    showScreen("screen-home");
+  } catch (err) {
+    document.getElementById("loading-msg").innerHTML = `
+      <strong style="color:var(--red);">問題データ（./data/theory1.json）を読み込めませんでした</strong><br><br>
+      <span style="font-size:0.84rem; color:var(--text-sub); display:block; text-align:left; line-height:1.7;">
+        ローカルのHTMLを直接ダブルクリック（<code>file://</code>）で開くとブラウザの制限によりJSON読み込みがブロックされます。<br>
+        GitHub Pages の公開URL（<code>https://ユーザー名.github.io/リポジトリ名/</code>）またはローカルサーバーから開いてください。
+      </span>
+    `;
+  }
+}
+
+/**
+ * ============================================================================
+ * 2. Web Audio エンジン（先読みスケジューリング ＋ Logic Pro 外部音源対応）
+ * ============================================================================
+ */
+class SoundEngine {
+  constructor() {
+    this.ctx = null;
+    this.bufferCache = new Map();
+    this.missingFiles = new Set();
+    this.activeTimers = [];
+    this.activeNodes = [];
+  }
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioCtx();
+    }
+    if (this.ctx.state === "suspended") this.ctx.resume();
+  }
+  stopAll() {
+    this.activeTimers.forEach(id => clearTimeout(id));
+    this.activeTimers = [];
+    this.activeNodes.forEach(node => { try { node.stop(); } catch (_) {} });
+    this.activeNodes = [];
+  }
+  async loadBuffer(url) {
+    if (this.missingFiles.has(url)) return null;
+    if (this.bufferCache.has(url)) return this.bufferCache.get(url);
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Not found");
+      const audioBuf = await this.ctx.decodeAudioData(await res.arrayBuffer());
+      this.bufferCache.set(url, audioBuf);
+      return audioBuf;
+    } catch (_) {
+      this.missingFiles.add(url);
+      return null;
+    }
+  }
+  async preloadRhythmAssets() {
+    this.init();
+    await Promise.all([
+      this.loadBuffer(AUDIO_FILES.clickHigh),
+      this.loadBuffer(AUDIO_FILES.clickLow),
+      this.loadBuffer(AUDIO_FILES.cowbell)
+    ]);
+  }
+  playBuffer(buffer, when = 0) {
+    const src = this.ctx.createBufferSource();
+    src.buffer = buffer;
+    src.connect(this.ctx.destination);
+    src.start(when || this.ctx.currentTime);
+    this.activeNodes.push(src);
+  }
+  scheduleClick(isAccent = false, when = 0) {
+    this.init();
+    const t = when || this.ctx.currentTime;
+    const url = isAccent ? AUDIO_FILES.clickHigh : AUDIO_FILES.clickLow;
+    if (this.bufferCache.has(url)) { this.playBuffer(this.bufferCache.get(url), t); return; }
+    const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(isAccent ? 1200 : 800, t);
+    gain.gain.setValueAtTime(0.25, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+    osc.connect(gain); gain.connect(this.ctx.destination);
+    osc.start(t); osc.stop(t + 0.05);
+    this.activeNodes.push(osc);
+  }
+  scheduleCowbell(when = 0) {
+    this.init();
+    const t = when || this.ctx.currentTime;
+    if (this.bufferCache.has(AUDIO_FILES.cowbell)) { this.playBuffer(this.bufferCache.get(url), t); return; }
+    const osc1 = this.ctx.createOscillator(), osc2 = this.ctx.createOscillator();
+    const filter = this.ctx.createBiquadFilter(), gain = this.ctx.createGain();
+    osc1.type = "square"; osc2.type = "square";
+    osc1.frequency.setValueAtTime(540, t); osc2.frequency.setValueAtTime(800, t);
+    filter.type = "bandpass"; filter.frequency.setValueAtTime(750, t); filter.Q.setValueAtTime(3.0, t);
+    gain.gain.setValueAtTime(0.35, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+    osc1.connect(filter); osc2.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
+    osc1.start(t); osc2.start(t); osc1.stop(t + 0.15); osc2.stop(t + 0.15);
+    this.activeNodes.push(osc1, osc2);
+  }
+  async playChord(rootName, rootMidi, intervals, typeKey, duration = 1.1, vol = 0.22, when = 0) {
+    this.init();
+    const t = when || this.ctx.currentTime;
+    if (typeKey !== "seq" && typeKey !== "resolve") {
+      const safeRoot = rootName.replace("#", "sharp");
+      const buf = await this.loadBuffer(`${AUDIO_FILES.chordDir}${safeRoot}_${typeKey}${AUDIO_FILES.chordExt}`);
+      if (buf) { this.playBuffer(buf, t); return; }
+    }
+    const filter = this.ctx.createBiquadFilter(), masterGain = this.ctx.createGain();
+    filter.type = "lowpass"; filter.frequency.setValueAtTime(1650, t);
+    masterGain.gain.setValueAtTime(0.001, t);
+    masterGain.gain.linearRampToValueAtTime(vol, t + 0.035);
+    masterGain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+    filter.connect(masterGain); masterGain.connect(this.ctx.destination);
+    intervals.forEach(semi => {
+      const osc = this.ctx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(440 * Math.pow(2, (rootMidi + semi - 69) / 12), t);
+      osc.connect(filter); osc.start(t); osc.stop(t + duration + 0.05);
+      this.activeNodes.push(osc);
+    });
+  }
+  playLeadNote(midi, when, duration = 0.48) {
+    const osc = this.ctx.createOscillator(), filter = this.ctx.createBiquadFilter(), gain = this.ctx.createGain();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(440 * Math.pow(2, (midi - 69) / 12), when);
+    filter.type = "lowpass"; filter.frequency.setValueAtTime(2200, when);
+    gain.gain.setValueAtTime(0.001, when);
+    gain.gain.linearRampToValueAtTime(0.24, when + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.001, when + duration);
+    osc.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
+    osc.start(when); osc.stop(when + duration + 0.04);
+    this.activeNodes.push(osc);
+  }
+  playResolveDemo(chordRootMidi, chordIv, approachMidi, centerMidi) {
+    this.init();
+    const now = this.ctx.currentTime + 0.03;
+    this.playChord("resolve", chordRootMidi, chordIv, "resolve", 1.55, 0.16, now);
+    this.playLeadNote(approachMidi, now + 0.04, 0.52);
+    this.playLeadNote(centerMidi,   now + 0.58, 0.92);
+  }
+}
+
+const sound = new SoundEngine();
+
+async function testAudio() {
+  await sound.preloadRhythmAssets();
+  const now = sound.ctx.currentTime + 0.03;
+  sound.scheduleClick(true, now);
+  sound.scheduleCowbell(now + 0.22);
+  const el = document.getElementById("sound-status");
+  el.textContent = "🔊 音声有効（準備OK）";
+  el.style.color = "var(--green)";
+}
+
+/**
+ * ============================================================================
+ * 3. ユーティリティ ＆ SVG描画ビルダー
+ * ============================================================================
+ */
+function randInt(max) { return Math.floor(Math.random() * max); }
+function pick(arr) { return arr[randInt(arr.length)]; }
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = randInt(i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const NATURAL_NOTES = [
+  { letter:"C", semi:0 }, { letter:"D", semi:2 }, { letter:"E", semi:4 },
+  { letter:"F", semi:5 }, { letter:"G", semi:7 }, { letter:"A", semi:9 }, { letter:"B", semi:11 }
+];
+const ACC_MAP = { "":0, "♯":1, "♭":-1, "𝄫":-2, "𝄪":2 };
+const NOTES_SHARP = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const NORMAL_INTERVAL_FRAME = {
+  2: { 1:"♭9(m2)", 2:"9(M2)" }, 3: { 3:"m3", 4:"M3" }, 4: { 5:"11・P4" },
+  5: { 7:"P5" }, 6: { 8:"♭13(m6)", 9:"13・M6" }, 7: { 10:"m7", 11:"M7" }
+};
+const DEGREE_CHORD_INTERVALS = [[0,4,7,11],[0,3,7,10],[0,3,7,10],[0,4,7,11],[0,4,7,10],[0,3,7,10],[0,3,6,10]];
+const SCALE_DEGREE_SEMIS = [0,2,4,5,7,9,11];
+
+const SVG_BUILDERS = {
+  motion_overview: () => `<svg width="100%" style="max-width:420px;" viewBox="0 0 420 135">
+    <path d="M 55,58 Q 105,22 155,58" fill="none" stroke="#222" stroke-width="1.3"/>
+    <path d="M 55,58 Q 155,14 255,58" fill="none" stroke="#222" stroke-width="1.3"/>
+    <path d="M 55,58 Q 180,8 305,58" fill="none" stroke="#222" stroke-width="1.3"/>
+    <text x="210" y="16" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#111">上下3度及び5度進行：Functional / Resistive (Ⅲ→Ⅴ, Ⅶ, Ⅰ)</text>
+    <circle cx="55" cy="74" r="15" fill="none" stroke="#4a1525" stroke-width="2"/><text x="55" y="79" font-size="14" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅲ</text>
+    <rect x="92" y="61" width="26" height="26" fill="none" stroke="#3b4cca" stroke-width="1.6"/><text x="105" y="79" font-size="14" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅳ</text>
+    <rect x="142" y="61" width="26" height="26" fill="#e9ecf2"/><text x="155" y="79" font-size="14" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅴ</text>
+    <rect x="192" y="61" width="26" height="26" fill="none" stroke="#c92a3e" stroke-width="2"/><text x="205" y="79" font-size="14" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅵ</text>
+    <rect x="242" y="61" width="26" height="26" fill="#e9ecf2"/><text x="255" y="79" font-size="14" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅶ</text>
+    <rect x="292" y="61" width="26" height="26" fill="#e9ecf2"/><text x="305" y="79" font-size="14" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅰ</text>
+    <rect x="342" y="61" width="26" height="26" fill="none" stroke="#3b4cca" stroke-width="1.6"/><text x="355" y="79" font-size="14" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅱ</text>
+    <path d="M 55,90 L 55,105 L 205,105 L 205,90" fill="none" stroke="#c92a3e" stroke-width="2.2"/><text x="215" y="109" font-size="9.5" font-weight="bold" fill="#c92a3e">P4進行：Diatonic dominant motion (Ⅲ→Ⅵ)</text>
+    <path d="M 49,90 L 49,122 L 355,122 L 355,90" fill="none" stroke="#3b4cca" stroke-width="1.4"/><path d="M 49,114 L 105,114 L 105,90" fill="none" stroke="#3b4cca" stroke-width="1.4"/>
+    <text x="202" y="132" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#3b4cca">上下2度進行：Scale tone motion (Ⅲ→Ⅳ, Ⅲ→Ⅱ)</text>
+  </svg>`,
+
+  tritone_resolve: () => `<svg width="280" height="115" viewBox="0 0 280 115">
+    ${[35,45,55,65,75].map(y=>`<line x1="16" y1="${y}" x2="264" y2="${y}" stroke="#444" stroke-width="1.2"/>`).join("")}
+    <text x="24" y="71" font-size="52" font-family="serif" fill="#111">𝄞</text>
+    <line x1="87" y1="85" x2="113" y2="85" stroke="#222" stroke-width="1.4"/>
+    <ellipse cx="100" cy="90" rx="6.5" ry="4.6" fill="#c92a3e"/><ellipse cx="100" cy="70" rx="6.5" ry="4.6" fill="#5b328a"/>
+    <text x="100" y="106" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#c92a3e">トライトーン(B-F)</text>
+    <line x1="112" y1="70" x2="186" y2="75" stroke="#333" stroke-width="1.4" stroke-dasharray="3,2"/><line x1="112" y1="90" x2="186" y2="85" stroke="#333" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <text x="149" y="64" font-size="8.5" text-anchor="middle" fill="#333">逆向きに半音移動</text>
+    <line x1="187" y1="85" x2="213" y2="85" stroke="#222" stroke-width="1.4"/>
+    <ellipse cx="200" cy="85" rx="6.5" ry="4.6" fill="#111"/><ellipse cx="200" cy="75" rx="6.5" ry="4.6" fill="#111"/>
+    <text x="200" y="106" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1d4ed8">M3へ解決(C-E)</text>
+  </svg>`,
+
+  variation_chart: () => `<svg width="100%" style="max-width:380px;" viewBox="0 0 380 125">
+    <text x="70" y="16" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">トライトーンを無くす変形</text>
+    <rect x="175" y="10" width="190" height="105" rx="8" fill="none" stroke="#2563eb" stroke-width="1.8"/><text x="270" y="110" font-size="10" font-weight="bold" text-anchor="middle" fill="#2563eb">バリエーションコード</text>
+    <text x="45" y="38" font-size="14" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅴ7</text><line x1="25" y1="42" x2="65" y2="26" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/><line x1="75" y1="34" x2="165" y2="34" stroke="#111" stroke-width="1.3"/><polygon points="165,34 159,31 159,37" fill="#111"/><text x="270" y="38" font-size="13" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅴ6 Ⅴsus47 Ⅰ / Ⅴ</text>
+    <text x="45" y="66" font-size="14" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅶø7</text><line x1="22" y1="70" x2="68" y2="54" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/><line x1="75" y1="62" x2="165" y2="62" stroke="#111" stroke-width="1.3"/><polygon points="165,62 159,59 159,65" fill="#111"/><text x="270" y="66" font-size="13" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅴ / Ⅶ（Ⅴ6 / Ⅶ）</text>
+    <text x="45" y="94" font-size="14" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅲm7</text><text x="45" y="106" font-size="8.5" text-anchor="middle" fill="#2563eb">＊そのままも可</text><line x1="75" y1="90" x2="165" y2="90" stroke="#111" stroke-width="1.3"/><polygon points="165,90 159,87 159,93" fill="#111"/><text x="270" y="94" font-size="13" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅰ / Ⅲ</text>
+  </svg>`,
+
+  function_cycle: () => `<svg width="100%" style="max-width:340px;" viewBox="0 0 340 135">
+    <rect x="125" y="8" width="90" height="32" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><text x="170" y="29" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Tonic (T)</text>
+    <rect x="16" y="92" width="110" height="32" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/><text x="71" y="113" font-size="13" font-weight="bold" text-anchor="middle" fill="#991b1b">Dominant (D)</text>
+    <rect x="200" y="92" width="124" height="32" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="262" y="113" font-size="13" font-weight="bold" text-anchor="middle" fill="#065f46">Subdominant (S)</text>
+    <line x1="205" y1="42" x2="248" y2="87" stroke="#7c2d12" stroke-width="2"/><polygon points="250,89 242,86 247,80" fill="#7c2d12"/>
+    <line x1="196" y1="108" x2="132" y2="108" stroke="#7c2d12" stroke-width="2"/><polygon points="129,108 136,104 136,112" fill="#7c2d12"/>
+    <line x1="88" y1="89" x2="132" y2="44" stroke="#7c2d12" stroke-width="2"/><polygon points="134,42 126,45 131,50" fill="#7c2d12"/>
+    <text x="170" y="73" font-size="10" font-weight="bold" text-anchor="middle" fill="#333">自然な流れ：T → S → D → T</text>
+  </svg>`,
+
+  circulation_function: () => `<svg width="100%" style="max-width:390px;" viewBox="0 0 390 100">
+    <text x="78" y="16" font-size="9" font-weight="bold" text-anchor="middle" fill="#444">Functional</text>
+    <text x="168" y="16" font-size="9" font-weight="bold" text-anchor="middle" fill="#444">Functional</text>
+    <text x="258" y="16" font-size="9" font-weight="bold" text-anchor="middle" fill="#3b4cca">Scale tone</text>
+    <text x="344" y="16" font-size="9" font-weight="bold" text-anchor="middle" fill="#c92a3e">Dominant</text>
+    <text x="34" y="38" font-size="15" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅰ</text>
+    <line x1="48" y1="33" x2="108" y2="33" stroke="#555" stroke-width="1.5"/><polygon points="110,33 104,30 104,36" fill="#555"/>
+    <text x="124" y="38" font-size="15" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅵ</text>
+    <line x1="138" y1="33" x2="198" y2="33" stroke="#555" stroke-width="1.5"/><polygon points="200,33 194,30 194,36" fill="#555"/>
+    <text x="214" y="38" font-size="15" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅳ</text>
+    <line x1="228" y1="33" x2="288" y2="33" stroke="#3b4cca" stroke-width="1.8"/><polygon points="290,33 284,30 284,36" fill="#3b4cca"/>
+    <text x="304" y="38" font-size="15" font-weight="bold" font-family="serif" text-anchor="middle" fill="#111">Ⅴ</text>
+    <line x1="318" y1="33" x2="358" y2="33" stroke="#c92a3e" stroke-width="1.8"/><polygon points="360,33 354,30 354,36" fill="#c92a3e"/>
+    <text x="374" y="38" font-size="13" font-family="serif" text-anchor="middle" fill="#666">(Ⅰ)</text>
+    <text x="34" y="58" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">C</text>
+    <text x="124" y="58" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">Am7</text>
+    <text x="214" y="58" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">F△7</text>
+    <text x="304" y="58" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">G7</text>
+    <text x="34" y="84" font-size="14" font-weight="bold" text-anchor="middle" fill="#1d4ed8">T</text>
+    <text x="124" y="84" font-size="14" font-weight="bold" text-anchor="middle" fill="#1d4ed8">T<tspan fill="#9f1239">S</tspan></text>
+    <text x="214" y="84" font-size="14" font-weight="bold" text-anchor="middle" fill="#1d4ed8">S</text>
+    <text x="304" y="84" font-size="14" font-weight="bold" text-anchor="middle" fill="#1d4ed8">D</text>
+  </svg>`,
+
+  hmp5b_compare: () => `<svg width="100%" style="max-width:380px;" viewBox="0 0 380 115">
+    <text x="190" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#111">Phrygian (Em7) → Phrygian♯3 / HmP5b (E7)</text>
+    <rect x="14" y="26" width="352" height="78" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="42" y="52" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">E</text><text x="42" y="72" font-size="10" text-anchor="middle" fill="#555">R</text>
+    <text x="92" y="52" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">F</text><rect x="78" y="60" width="28" height="16" fill="none" stroke="#b91c1c" stroke-width="1.3"/><text x="92" y="72" font-size="10" font-weight="bold" text-anchor="middle" fill="#b91c1c">♭9</text><text x="92" y="90" font-size="9" font-weight="bold" text-anchor="middle" fill="#b91c1c">ten(例外)</text>
+    <circle cx="142" cy="48" r="14" fill="none" stroke="#1d4ed8" stroke-width="1.8"/><text x="142" y="52" font-size="13" font-weight="bold" text-anchor="middle" fill="#dc2626">G♯</text><text x="142" y="72" font-size="10" font-weight="bold" text-anchor="middle" fill="#1d4ed8">M3</text><text x="142" y="90" font-size="8.5" text-anchor="middle" fill="#1d4ed8">m3→♯3化</text>
+    <text x="192" y="52" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">A</text><text x="192" y="72" font-size="10" text-anchor="middle" fill="#888">11(Av)</text><text x="192" y="90" font-size="8.5" text-anchor="middle" fill="#555">sus4可</text>
+    <text x="242" y="52" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">B</text><text x="242" y="72" font-size="10" text-anchor="middle" fill="#555">P5</text>
+    <text x="292" y="52" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">C</text><text x="292" y="72" font-size="10" text-anchor="middle" fill="#888">♭13(Av)</text><text x="292" y="90" font-size="8.5" text-anchor="middle" fill="#555">+5(+7可)</text>
+    <circle cx="342" cy="48" r="13" fill="none" stroke="#555" stroke-width="1.3"/><text x="342" y="52" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">D</text><text x="342" y="72" font-size="10" font-weight="bold" text-anchor="middle" fill="#111">m7</text>
+    <path d="M 142,96 L 142,102 L 342,102 L 342,96" fill="none" stroke="#991b1b" stroke-width="1.4"/><text x="242" y="100" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#991b1b">M3-m7 トライトーン（ドミナント化）</text>
+  </svg>`,
+
+  tension_resolve_ex: () => `<svg width="100%" style="max-width:410px;" viewBox="0 0 410 130">
+    <text x="205" y="16" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">ex-1 Ionian (C△7) Center tone ＝ M3rd (E)</text>
+    ${[40,50,60,70,80].map(y=>`<line x1="14" y1="${y}" x2="396" y2="${y}" stroke="#555" stroke-width="1.1"/>`).join("")}
+    <text x="18" y="76" font-size="48" font-family="serif" fill="#111">𝄞</text>
+    <text x="92" y="34" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1d4ed8">① 9th→M3</text><ellipse cx="78" cy="85" rx="5.5" ry="4" fill="#2563eb"/><ellipse cx="106" cy="80" rx="5.5" ry="4" fill="#111"/><path d="M 78,94 L 78,100 L 106,100 L 106,94" fill="none" stroke="#2563eb" stroke-width="1.4"/><text x="92" y="114" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1d4ed8">Tension resolve</text>
+    <text x="176" y="34" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#059669">② ♯9th→M3</text><text x="151" y="89" font-size="13" font-weight="bold" fill="#111">♯</text><ellipse cx="164" cy="85" rx="5.5" ry="4" fill="#111"/><ellipse cx="190" cy="80" rx="5.5" ry="4" fill="#111"/><path d="M 164,94 L 177,101 L 190,94" fill="none" stroke="#059669" stroke-width="1.4"/><text x="176" y="114" font-size="8.5" text-anchor="middle" fill="#059669">半音解決 (OK)</text>
+    <text x="260" y="34" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#059669">③ 11th→M3</text><ellipse cx="246" cy="75" rx="5.5" ry="4" fill="#111"/><ellipse cx="274" cy="80" rx="5.5" ry="4" fill="#111"/><path d="M 246,94 L 260,101 L 274,94" fill="none" stroke="#059669" stroke-width="1.4"/><text x="260" y="114" font-size="8.5" text-anchor="middle" fill="#059669">半音解決 (OK)</text>
+    <text x="348" y="34" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#dc2626">④ ♯11th→M3</text><text x="321" y="79" font-size="13" font-weight="bold" fill="#111">♯</text><ellipse cx="334" cy="75" rx="5.5" ry="4" fill="#be185d"/><ellipse cx="362" cy="80" rx="5.5" ry="4" fill="#111"/><line x1="322" y1="92" x2="372" y2="62" stroke="#dc2626" stroke-width="2"/><path d="M 334,94 L 334,100 L 362,100 L 362,94" fill="none" stroke="#dc2626" stroke-width="1.4"/><text x="348" y="114" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#dc2626">不適格 (NG)</text>
+  </svg>`
+};
+
+function buildIntervalStaffSvg(rootStep, rootAcc, targetStep, targetAcc) {
+  const lineY = [45,55,65,75,85], getY = s => 85 - s * 5;
+  const isSecond = (targetStep - rootStep) === 1;
+  const rootX = isSecond ? 124 : 132, targetX = isSecond ? 136 : 132;
+  let ledgerLines = "";
+  [rootStep, targetStep].forEach((step, idx) => {
+    const cx = idx === 0 ? rootX : targetX;
+    if (step <= -2) for (let s = -2; s >= step; s -= 2) ledgerLines += `<line x1="${cx-13}" y1="${getY(s)}" x2="${cx+13}" y2="${getY(s)}" stroke="#222" stroke-width="1.5"/>`;
+    if (step >= 10) for (let s = 10; s <= step; s += 2) ledgerLines += `<line x1="${cx-13}" y1="${getY(s)}" x2="${cx+13}" y2="${getY(s)}" stroke="#222" stroke-width="1.5"/>`;
+  });
+  const rootAccX = (rootAcc && targetAcc) ? 94 : 107;
+  return `<svg width="240" height="125" viewBox="0 0 240 125">
+    ${lineY.map(y=>`<line x1="20" y1="${y}" x2="220" y2="${y}" stroke="#444" stroke-width="1.2"/>`).join("")}
+    <text x="30" y="81" font-size="52" font-family="serif" fill="#111">𝄞</text>${ledgerLines}
+    ${rootAcc ? `<text x="${rootAccX}" y="${getY(rootStep)+5}" font-size="16" font-weight="bold" fill="#111">${rootAcc}</text>` : ""}
+    ${targetAcc ? `<text x="107" y="${getY(targetStep)+5}" font-size="16" font-weight="bold" fill="#111">${targetAcc}</text>` : ""}
+    <ellipse cx="${rootX}" cy="${getY(rootStep)}" rx="6.5" ry="4.6" transform="rotate(-12 ${rootX} ${getY(rootStep)})" fill="#111"/>
+    <ellipse cx="${targetX}" cy="${getY(targetStep)}" rx="6.5" ry="4.6" transform="rotate(-12 ${targetX} ${getY(targetStep)})" fill="#111"/>
+  </svg>`;
+}
+
+function buildMiniKeyboardSvg(rootSemiMod, semitones, rootLabel, targetLabel) {
+  const startSemi = rootSemiMod <= 5 ? 0 : 5, totalSemis = 18;
+  const isBlack = s => [1,3,6,8,10].includes(s % 12);
+  let whiteKeys = "", blackKeys = "", markers = "", whiteCount = 0;
+  const semiCenterX = {}, wWidth = 22, wHeight = 76;
+  for (let i = 0; i < totalSemis; i++) {
+    const absSemi = startSemi + i;
+    if (!isBlack(absSemi)) {
+      const x = 10 + whiteCount * wWidth;
+      whiteKeys += `<rect x="${x}" y="8" width="${wWidth}" height="${wHeight}" fill="#fff" stroke="#333" stroke-width="1.2"/>`;
+      semiCenterX[absSemi] = { x: x + wWidth / 2, y: 66, black: false };
+      whiteCount++;
+    }
+  }
+  whiteCount = 0;
+  for (let i = 0; i < totalSemis; i++) {
+    const absSemi = startSemi + i;
+    if (!isBlack(absSemi)) whiteCount++;
+    else {
+      const x = 10 + whiteCount * wWidth - 7;
+      blackKeys += `<rect x="${x}" y="8" width="14" height="46" fill="#1a1c23" stroke="#000" stroke-width="1"/>`;
+      semiCenterX[absSemi] = { x: x + 7, y: 38, black: true };
+    }
+  }
+  const rootPosSemi = startSemi + ((rootSemiMod - startSemi + 12) % 12);
+  for (let step = 0; step <= semitones; step++) {
+    const pos = semiCenterX[rootPosSemi + step];
+    if (!pos) continue;
+    if (step === 0) markers += `<circle cx="${pos.x}" cy="${pos.y}" r="9" fill="#5b328a"/><text x="${pos.x}" y="${pos.y+3}" font-size="8" font-weight="bold" text-anchor="middle" fill="#fff">${rootLabel}</text>`;
+    else if (step === semitones) {
+      const numY = pos.black ? pos.y + 13 : pos.y - 16;
+      markers += `<circle cx="${pos.x}" cy="${numY}" r="6.5" fill="#fff" stroke="#333" stroke-width="1"/><text x="${pos.x}" y="${numY+2.8}" font-size="8" font-weight="bold" text-anchor="middle" fill="#111">${step}</text>`;
+      markers += `<circle cx="${pos.x}" cy="${pos.y}" r="9" fill="#c92a3e"/><text x="${pos.x}" y="${pos.y+3}" font-size="8" font-weight="bold" text-anchor="middle" fill="#fff">${targetLabel}</text>`;
+    } else markers += `<circle cx="${pos.x}" cy="${pos.y}" r="6.5" fill="#fff" stroke="#333" stroke-width="1"/><text x="${pos.x}" y="${pos.y+2.8}" font-size="8" font-weight="bold" text-anchor="middle" fill="#111">${step}</text>`;
+  }
+  const svgW = 20 + whiteCount * wWidth;
+  return `<svg width="100%" style="max-width:${svgW}px; display:block; margin:10px auto 0;" viewBox="0 0 ${svgW} 92">${whiteKeys}${blackKeys}${markers}</svg>`;
+}
+
+function buildStaffSvg(clef, stepOffset) {
+  const lineY = [40,50,60,70,80], noteY = 80 - stepOffset * 5;
+  let ledgerLines = "";
+  if (stepOffset <= -2) for (let s = -2; s >= stepOffset; s -= 2) ledgerLines += `<line x1="125" y1="${80-s*5}" x2="155" y2="${80-s*5}" stroke="#222" stroke-width="1.5"/>`;
+  if (stepOffset >= 10) for (let s = 10; s <= stepOffset; s += 2) ledgerLines += `<line x1="125" y1="${80-s*5}" x2="155" y2="${80-s*5}" stroke="#222" stroke-width="1.5"/>`;
+  const clefSymbol = clef === "treble" ? `<text x="32" y="76" font-size="54" font-family="serif" fill="#111">𝄞</text>` : `<text x="32" y="72" font-size="46" font-family="serif" fill="#111">𝄢</text>`;
+  const stem = stepOffset < 4 ? `<line x1="146" y1="${noteY}" x2="146" y2="${noteY-28}" stroke="#111" stroke-width="1.8"/>` : `<line x1="134" y1="${noteY}" x2="134" y2="${noteY+28}" stroke="#111" stroke-width="1.8"/>`;
+  return `<svg width="240" height="115" viewBox="0 0 240 115">${lineY.map(y=>`<line x1="20" y1="${y}" x2="220" y2="${y}" stroke="#444" stroke-width="1.2"/>`).join("")}${clefSymbol}${ledgerLines}<ellipse cx="140" cy="${noteY}" rx="6.5" ry="4.8" transform="rotate(-15 140 ${noteY})" fill="#111"/>${stem}</svg>`;
+}
+
+function buildKeySignatureStaffSvg(sigType, count) {
+  const lineY = [40,50,60,70,80], getY = s => 80 - s * 5;
+  const sharpSteps = [8,5,9,6,3,7,4], flatSteps = [4,7,3,6,2,5,1];
+  let sigHtml = "";
+  if (sigType === "sharp") for (let i = 0; i < count; i++) sigHtml += `<text x="${76+i*14}" y="${getY(sharpSteps[i])+5}" font-size="18" font-weight="bold" fill="#111">♯</text>`;
+  else if (sigType === "flat") for (let i = 0; i < count; i++) sigHtml += `<text x="${76+i*14}" y="${getY(flatSteps[i])+4}" font-size="18" font-weight="bold" fill="#111">♭</text>`;
+  return `<svg width="240" height="115" viewBox="0 0 240 115">${lineY.map(y=>`<line x1="20" y1="${y}" x2="220" y2="${y}" stroke="#444" stroke-width="1.2"/>`).join("")}<text x="30" y="76" font-size="54" font-family="serif" fill="#111">𝄞</text>${sigHtml}</svg>`;
+}
+
+function buildChordScaleStaffSvg(modeObj) {
+  const lineY = [46,56,66,76,86], getY = s => 86 - s * 5, base = modeObj.baseStep;
+  let ledgerLines = "", stackNotes = "", scaleNotes = "", stepPaths = "";
+  const addLedger = (cx, step) => {
+    if (step <= -2) for (let s = -2; s >= step; s -= 2) ledgerLines += `<line x1="${cx-10}" y1="${getY(s)}" x2="${cx+10}" y2="${getY(s)}" stroke="#222" stroke-width="1.3"/>`;
+    if (step >= 10) for (let s = 10; s <= step; s += 2) ledgerLines += `<line x1="${cx-10}" y1="${getY(s)}" x2="${cx+10}" y2="${getY(s)}" stroke="#222" stroke-width="1.3"/>`;
+  };
+  for (let k = 0; k < 7; k++) {
+    const step = base + k * 2, y = getY(step);
+    addLedger(72, step);
+    stackNotes += `<ellipse cx="72" cy="${y}" rx="5.5" ry="3.8" fill="none" stroke="${k < 4 ? '#111' : '#dc2626'}" stroke-width="2.2"/>`;
+  }
+  for (let i = 0; i < 7; i++) {
+    const cx = 122 + i * 34, step = base + i, y = getY(step), nx = cx + 34, ny = getY(base + i + 1), topY = Math.min(y, ny) - 16;
+    addLedger(cx, step);
+    scaleNotes += `<ellipse cx="${cx}" cy="${y}" rx="5.8" ry="4" fill="none" stroke="${i % 2 === 0 ? '#111' : '#dc2626'}" stroke-width="2.2"/>`;
+    if (modeObj.steps[i] === "W") stepPaths += `<path d="M ${cx+3},${y-6} L ${cx+3},${topY} L ${nx-3},${topY} L ${nx-3},${ny-6}" fill="none" stroke="#111" stroke-width="1.3"/>`;
+    else stepPaths += `<path d="M ${cx+3},${y-6} L ${(cx+nx)/2},${topY-4} L ${nx-3},${ny-6}" fill="none" stroke="#111" stroke-width="1.3"/>`;
+  }
+  return `<svg width="375" height="125" viewBox="0 0 375 125">${lineY.map(y=>`<line x1="14" y1="${y}" x2="365" y2="${y}" stroke="#444" stroke-width="1.1"/>`).join("")}<text x="20" y="82" font-size="50" font-family="serif" fill="#111">𝄞</text>${ledgerLines}${stackNotes}<line x1="94" y1="46" x2="94" y2="86" stroke="#222" stroke-width="1.2"/><line x1="98" y1="46" x2="98" y2="86" stroke="#222" stroke-width="1.2"/>${scaleNotes}${stepPaths}</svg>`;
+}
+
+/**
+ * ============================================================================
+ * 4. 問題生成ビルダー（重複排除・JSON駆動）
+ * ============================================================================
+ */
+function fromStaticTheoryItem(categoryLabel, item) {
+  const options = shuffle([item.correct, ...item.distractors]);
+  const audioBtns = item.audioButtons
+    ? item.audioButtons.map(b => ({
+        ...b,
+        label: b.label.includes("C/G を聴き比べ") ? "▶ G7 → G6 → Gsus47 → C/G(Gsus46) を聴き比べ" : b.label
+      }))
+    : null;
+  return {
+    key: "static_" + item.prompt.slice(0, 24),
+    category: categoryLabel,
+    prompt: item.prompt,
+    svg: item.svgType && SVG_BUILDERS[item.svgType] ? SVG_BUILDERS[item.svgType]() : null,
+    audioButtons: audioBtns,
+    resolveButtons: item.resolveButtons || null,
+    options,
+    answerIndex: options.indexOf(item.correct),
+    explanation: item.explanation,
+    summary: `${categoryLabel.split("/")[0].trim()} → ${item.correct}`
+  };
+}
+
+function parsePitchStr(str) {
+  const m = str.match(/^([A-G])(𝄪|𝄫|♭|♯)?(\d)$/);
+  const letter = m[1], acc = m[2] || "", oct = parseInt(m[3], 10);
+  const natIdx = NATURAL_NOTES.findIndex(n => n.letter === letter);
+  const nat = NATURAL_NOTES[natIdx];
+  return { letter, acc, oct, name: letter + acc, step: (oct - 4) * 7 + natIdx - 2, absSemi: oct * 12 + nat.semi + ACC_MAP[acc] };
+}
+
+function getInversionInfo(degree, semitones, label) {
+  const invDeg = 9 - degree, invSemi = 12 - semitones;
+  let invQual = "";
+  if (label.startsWith("M")) invQual = "m" + invDeg;
+  else if (label.startsWith("m")) invQual = "M" + invDeg;
+  else if (label.startsWith("P")) invQual = "P" + invDeg;
+  else if (label.startsWith("o")) invQual = "+" + invDeg;
+  else if (label.startsWith("+")) invQual = "o" + invDeg;
+  else return "";
+  return `💡 転回（Inversion）で検算：上下をオクターブ反転すると【 ${invQual} 】（半音 ${invSemi} 個）。度数は足して「9」（${degree}+${invDeg}=9）、記号は M↔m / P→P / o↔+ に変化します。`;
+}
+
+function buildWorkbookQuestion(item) {
+  const [num, rootStr, targetStr, ansLabel] = item;
+  const r = parsePitchStr(rootStr), t = parsePitchStr(targetStr);
+  const degree = (t.step - r.step) + 1, semitones = t.absSemi - r.absSemi;
+  const nearPool = [`m${degree}`, `M${degree}`, `P${degree}`, `o${degree}`, `+${degree}`].filter(x => x !== ansLabel && ["m2","M2","+2","m3","M3","o4","P4","+4","o5","P5","m6","M6","o7","m7","M7"].includes(x));
+  const fullPool = ["m2","M2","+2","m3","M3","o4","P4","+4","o5","P5","m6","M6","o7","m7","M7"].filter(x => x !== ansLabel && !nearPool.includes(x));
+  const dummies = [...shuffle(nearPool), ...shuffle(fullPool)].slice(0, 3);
+  const options = shuffle([ansLabel, ...dummies]);
+  return {
+    key: `wb_${num}`,
+    category: `INTERVAL WORKBOOK / No.${num}（全119問）`,
+    prompt: `【No.${num}】下の音（${r.name}）から上の音（${t.name}）のインターバルはどれ？`,
+    svg: buildIntervalStaffSvg(r.step, r.acc, t.step, t.acc),
+    keyboardSvg: buildMiniKeyboardSvg((r.absSemi % 12 + 12) % 12, semitones, r.name, t.name),
+    inversionTip: getInversionInfo(degree, semitones, ansLabel),
+    options, answerIndex: options.indexOf(ansLabel),
+    explanation: `① 度数（五線上の距離）：${r.letter} → ${t.letter} ＝「${degree}度」<br>② 半音数（鍵盤の距離）：${r.name} → ${t.name} ＝「半音 ${semitones} 個」<br>③ 結論：【 ${ansLabel} 】`,
+    summary: `No.${num} (${r.name}→${t.name}) ＝ ${ansLabel}`
+  };
+}
+
+function evaluateInterval(degree, semitones) {
+  const frame = NORMAL_INTERVAL_FRAME[degree];
+  if (!frame) return null;
+  if (frame[semitones]) return { label: frame[semitones], short: frame[semitones].replace(/.*\(|\)/g,"").replace("11・","").replace("13・",""), isAbnormal: false };
+  const normalSemis = Object.keys(frame).map(Number);
+  if (semitones === Math.min(...normalSemis) - 1) return { label: `o${degree}`, short: `o${degree}`, isAbnormal: true };
+  if (semitones === Math.max(...normalSemis) + 1) return { label: `+${degree}`, short: `+${degree}`, isAbnormal: true };
+  return null;
+}
+
+function genIntervalDynamic() {
+  while (true) {
+    const rootNatIdx = randInt(7), rootAcc = Math.random() < 0.65 ? "" : pick(["♭","♯"]);
+    const rootNat = NATURAL_NOTES[rootNatIdx], rootName = rootNat.letter + rootAcc;
+    const rootMidiSemi = (rootNat.semi + ACC_MAP[rootAcc] + 12) % 12;
+    const degree = 2 + randInt(6), targetNatIdx = (rootNatIdx + (degree - 1)) % 7;
+    const targetNat = NATURAL_NOTES[targetNatIdx], targetAcc = pick(["♭","","♯"]);
+    const targetName = targetNat.letter + targetAcc;
+    const targetMidiSemi = (targetNat.semi + ACC_MAP[targetAcc] + 12) % 12;
+    const semitones = (targetMidiSemi - rootMidiSemi + 12) % 12;
+    if (semitones === 0) continue;
+    const evaluated = evaluateInterval(degree, semitones);
+    if (!evaluated) continue;
+    const dummyPool = ["♭9(m2)","9(M2)","m3","M3","+3","11・P4","+4","o5","P5","♭13(m6)","13・M6","m7","M7"].filter(x => x !== evaluated.label);
+    const options = shuffle([evaluated.label, ...shuffle(dummyPool).slice(0, 3)]);
+    return {
+      key: `iv_${rootName}_${targetName}`,
+      category: evaluated.isAbnormal ? "INTERVAL / 異常状態（o / +）の判定" : "INTERVAL / 音程判定",
+      prompt: `下の音【 ${rootName} 】から上の音【 ${targetName} 】までのインターバルはどれ？`,
+      svg: buildIntervalStaffSvg(rootNatIdx - 2, rootAcc, rootNatIdx - 2 + (degree - 1), targetAcc),
+      keyboardSvg: buildMiniKeyboardSvg(rootMidiSemi, semitones, rootName, targetName),
+      inversionTip: getInversionInfo(degree, semitones, evaluated.short),
+      options, answerIndex: options.indexOf(evaluated.label),
+      explanation: `① 度数（五線上の距離）：${rootNat.letter} → ${targetNat.letter} ＝「${degree}度」<br>② 半音数（鍵盤の距離）：${rootName} → ${targetName} ＝「半音 ${semitones} 個」<br>③ 結論：【 ${evaluated.label} 】`,
+      summary: `${rootName} → ${targetName} ＝ ${evaluated.label}`
+    };
+  }
+}
+
+function genRhythmOne() {
+  const hits = state.rhythmHits;
+  const positions = new Set();
+  while (positions.size < hits) positions.add(randInt(4) * 16 + (1 + randInt(15)));
+  const sorted = Array.from(positions).sort((a, b) => a - b);
+  const labelList = sorted.map(idx => `${Math.floor(idx / 16) + 1}小節目-${(idx % 16) + 1}番目`);
+  return {
+    key: `rhy_${sorted.join("_")}`,
+    type: "rhythm",
+    category: `EAR TRAINING / 16ビート・カウベル (BPM ${state.rhythmBpm})`,
+    prompt: `4小節（各16分割）のリズムが流れます。\nカウベルが鳴った位置（${hits}箇所）をグリッドから選んでください。`,
+    targets: sorted,
+    bpm: state.rhythmBpm,
+    explanation: `正解の位置は【 ${labelList.join(" と ")} 】でした。（1拍＝4マス区切り）`,
+    summary: `カウベル位置: ${labelList.join(", ")}`
+  };
+}
+
+function genChordEarOne() {
+  const rootIdx = randInt(12), rootName = NOTES_SHARP[rootIdx], target = pick(DB.chordTypes);
+  const choices = shuffle([target, ...shuffle(DB.chordTypes.filter(c => c.key !== target.key)).slice(0, 3)]);
+  return {
+    key: `ce_${rootName}_${target.key}`,
+    type: "chord_ear",
+    category: "EAR TRAINING / コード聞き分け",
+    prompt: `基準コード（${rootName} major）に続いて問題コードが鳴ります。\n問題コードの種類はどれ？`,
+    rootName, rootMidi: 48 + rootIdx, targetChord: target,
+    options: choices.map(c => c.label), answerIndex: choices.findIndex(c => c.key === target.key),
+    explanation: `正解は【 ${target.label} 】です。<br>${target.desc}`,
+    summary: `コード聴音(${rootName}) → ${target.label}`
+  };
+}
+
+function genUniqueSet(count, generatorFn) {
+  const result = [], seen = new Set();
+  let guard = 0;
+  while (result.length < count && guard < 120) {
+    guard++;
+    const q = generatorFn();
+    if (!seen.has(q.key)) { seen.add(q.key); result.push(q); }
+  }
+  return result;
+}
+
+const MODE_BUILDERS = {
+  interval: () => {
+    if (state.intervalSubmode === "wb_rand") return shuffle(DB.workbook119).slice(0, 10).map(buildWorkbookQuestion);
+    if (state.intervalSubmode === "wb_seq")  return DB.workbook119.slice(state.wbSeqOffset, state.wbSeqOffset + 10).map(buildWorkbookQuestion);
+    return genUniqueSet(5, genIntervalDynamic);
+  },
+  rhythm: () => genUniqueSet(5, genRhythmOne),
+  chord_ear: () => genUniqueSet(5, genChordEarOne),
+  score: () => {
+    const pool = [];
+    const noteLetters = ["C (ド)","D (レ)","E (ミ)","F (ファ)","G (ソ)","A (ラ)","B (シ)"];
+    genUniqueSet(3, () => {
+      const isTreble = Math.random() < 0.6, stepOffset = randInt(13) - 2, baseIdx = isTreble ? 2 : 4;
+      const correct = noteLetters[((baseIdx + stepOffset) % 7 + 7) % 7];
+      const options = shuffle([correct, ...shuffle(noteLetters.filter(n => n !== correct)).slice(0, 3)]);
+      return { key:`sc_${isTreble}_${stepOffset}`, category:`SCORE READING / ${isTreble?"ト音記号":"ヘ音記号"}の読譜`, prompt:`この音符の音名はどれ？（${isTreble?"ト音記号":"ヘ音記号"}）`, svg:buildStaffSvg(isTreble?"treble":"bass", stepOffset), options, answerIndex:options.indexOf(correct), explanation:`${isTreble?"ト音記号の第2線はG（ソ）":"ヘ音記号の第4線はF（ファ）、第1線はG（ソ）"}を基準に数えると「${correct}」になります。`, summary:`読譜(${isTreble?"ト音":"ヘ音"}) → ${correct}` };
+    }).forEach(q => pool.push(q));
+    shuffle(DB.theoryQuestions.score_rules).slice(0, 2).forEach(it => pool.push(fromStaticTheoryItem("ACCIDENTALS / 変化記号・臨時記号", it)));
+    return shuffle(pool).slice(0, 5);
+  },
+  major_scale: () => {
+    const pool = [];
+    shuffle(DB.majorKeys).slice(0, 2).forEach(k => {
+      const correct = `Key of ${k.key}（: ${k.key}）`;
+      const options = shuffle([correct, ...shuffle(DB.majorKeys.filter(x => x.key !== k.key)).slice(0, 3).map(x => `Key of ${k.key}（: ${k.key}）`)]);
+      const ruleText = k.sigType === "sharp" ? `♯系（P5支配）：【 ${k.accOrder} 】に♯が付くため、Ⅰの音は「${k.key}」。` : k.sigType === "flat" ? `♭系（P4支配）：【 ${k.accOrder} 】に♭が付くため、Ⅰの音は「${k.key}」。` : "調号なしは Key of C（: C）です。";
+      pool.push({ key:`ks_${k.key}`, category:"KEY SIGNATURE / 調号の読譜", prompt:"この調号が示す調性（Key）はどれ？", svg:buildKeySignatureStaffSvg(k.sigType, k.count), options, answerIndex:options.indexOf(correct), explanation:`${ruleText}<br>構成音：${k.notes.join(" - ")}`, summary:`調号(${k.sig}) → Key of ${k.key}` });
+    });
+    const rk = pick(DB.relatedKeys), relType = randInt(3);
+    const cfg = relType === 0 ? ["属調（P5上 ／ ♯1増）", rk.dom, `${rk.base} のP5上は【 ${rk.dom} 】です。`]
+              : relType === 1 ? ["下属調（P4上 ／ ♭1増）", rk.sub, `${rk.base} のP4上は【 ${rk.sub} 】です。`]
+              : ["同主(短)調（m3上 ／ ♭3増 ※短調表記なし）", rk.parMinor, `短調表記を用いないため ${rk.base} のm3上【 ${rk.parMinor} 】が同主(短)調です。`];
+    const allKeyTags = [": C",": G",": D",": A",": E",": F",": B♭",": E♭",": A♭",": D♭",": G♭"];
+    const rkOpts = shuffle([cfg[1], ...shuffle(allKeyTags.filter(x => x !== cfg[1] && x !== rk.base)).slice(0, 3)]);
+    pool.push({ key:`rk_${rk.base}_${relType}`, category:"RELATED KEYS / 関係調", prompt:`調性【 ${rk.base} 】の「${cfg[0]}」はどれ？`, options:rkOpts, answerIndex:rkOpts.indexOf(cfg[1]), explanation:cfg[2], summary:`${rk.base} の関係調 → ${cfg[1]}` });
+
+    const k2 = pick(DB.majorKeys), degrees = ["Ⅰ△7","Ⅱm7","Ⅲm7","Ⅳ△7","Ⅴ7","Ⅵm7","Ⅶø7"], degIdx = randInt(7), degAns = k2.chords[degIdx];
+    const degOpts = shuffle([degAns, ...shuffle(Array.from(new Set(DB.majorKeys.map(x => x.chords[degIdx]).filter(c => c !== degAns)))).slice(0, 3)]);
+    pool.push({ key:`d7c_${k2.key}_${degIdx}`, category:"MAJOR SCALE & D7C / 相対度数", prompt:`【 Key of ${k2.key} 】のダイアトニック7thコード「${degrees[degIdx]}」はどれ？`, options:degOpts, answerIndex:degOpts.indexOf(degAns), explanation:`Key of ${k2.key} の第${degIdx+1}音は「${k2.notes[degIdx]}」なので、${degrees[degIdx]} は「${degAns}」です。`, summary:`Key ${k2.key} の ${degrees[degIdx]} → ${degAns}` });
+
+    pool.push(fromStaticTheoryItem("KEY & D7C / 理論法則", pick(DB.theoryQuestions.major_scale_rules)));
+    return shuffle(pool);
+  },
+  scale_theory: () => {
+    const pool = [];
+    shuffle(DB.theoryQuestions.scale_theory).slice(0, 2).forEach(it => pool.push(fromStaticTheoryItem("CHORD & SCALE / 法則・実践運用", it)));
+    shuffle(DB.majorSystemModes).slice(0, 3).forEach((m, i) => {
+      let prompt = "", correct = "", pArr = [], showScoreSvg = false;
+      if (i === 0) { prompt = "この五線譜（3度堆積のコードトーン＋スケール全半音構造）が表すコード＆スケールはどれ？"; correct = m.name; pArr = DB.majorSystemModes.map(x => x.name); showScoreSvg = true; }
+      else if (i === 1) { prompt = `【 ${m.name} 】のインターバル構造（9・11・13表記）はどれ？`; correct = m.intervals; pArr = DB.majorSystemModes.map(x => x.intervals); showScoreSvg = true; }
+      else { prompt = `【 ${m.name} 】のアボイドノート（Key of C）はどれ？`; correct = m.avoid; pArr = DB.majorSystemModes.map(x => x.avoid); }
+      const options = shuffle([correct, ...shuffle(Array.from(new Set(pArr)).filter(x => x !== correct)).slice(0, 3)]);
+      pool.push({
+        key: `ms_${m.idx}_${i}`, category: `CHORD & SCALE / Major scaleの${m.degree}`, prompt,
+        svg: showScoreSvg ? buildChordScaleStaffSvg(m) : null, audioButtons: m.audioButtons,
+        options, answerIndex: options.indexOf(correct),
+        explanation: `【${m.name}】<br>① 全半音：${m.steps.join("-")}<br>② インターバル：${m.intervals}<br>③ 対応コード：${m.chord}（バリエーション：${m.variations}）<br>④ テンション：${m.tensions} ／ アボイド：${m.avoid}<br>💡 実践メモ：${m.note}`,
+        summary: `${m.shortName} → ${correct}`
+      });
+    });
+    return shuffle(pool);
+  },
+  progression: () => {
+    const pool = [];
+    shuffle(DB.theoryQuestions.progression_rules).slice(0, 3).forEach(it => pool.push(fromStaticTheoryItem("CHORD PROGRESSION / 基礎理論", it)));
+    const usable = shuffle(DB.majorKeys.filter(x => ["C","G","D","A","E","F","B♭","E♭"].includes(x.key))).slice(0, 2);
+    const pats = shuffle([
+      { name:"循環コード基本形（Ⅰ – Ⅵ – Ⅳ – Ⅴ）", degIndices:[0,5,3,4], desc:"最も基本的な循環コードです。" },
+      { name:"循環コード基本形・Ⅱ代理（Ⅰ – Ⅵ – Ⅱ – Ⅴ）", degIndices:[0,5,1,4], desc:"Ⅳの代理としてⅡm7を用いた定番循環コードです。" },
+      { name:"循環コード変化形1・Ⅵスタート（Ⅵ – Ⅳ – Ⅴ – Ⅰ）", degIndices:[5,3,4,0], desc:"Ⅵm7スタートの循環コード変化形1です。" },
+      { name:"循環コード変化形2・サビ定番（Ⅳ – Ⅴ – Ⅲ – Ⅵ）", degIndices:[3,4,2,5], desc:"サブドミナントスタートの王道サビ進行です。" }
+    ]);
+    usable.forEach((k, idx) => {
+      const pat = pats[idx], correctStr = pat.degIndices.map(i => k.chords[i]).join(" ― ");
+      const dummies = Array.from(new Set([[0,3,4,0],[0,4,5,3],[1,4,0,5],[3,2,1,0]].map(a => a.map(i => k.chords[i]).join(" ― ")))).filter(s => s !== correctStr).slice(0, 3);
+      const options = shuffle([correctStr, ...dummies]);
+      pool.push({
+        key: `prog_${k.key}_${idx}`, category: `CHORD PROGRESSION / Key of ${k.key}`,
+        prompt: `【 Key of ${k.key} 】における「${pat.name}」をコードネームで表したものはどれ？`,
+        audioButtons: [{ label:"▶ このコード進行を試聴する", steps:pat.degIndices.map(d => ({ rootMidi:48+((k.rootSemi+SCALE_DEGREE_SEMIS[d])%12), intervals:DEGREE_CHORD_INTERVALS[d] })) }],
+        options, answerIndex: options.indexOf(correctStr), explanation: `Key of ${k.key} では【 ${correctStr} 】になります。<br>${pat.desc}`, summary: `Key ${k.key} ${pat.name} → ${correctStr}`
+      });
+    });
+    return shuffle(pool);
+  },
+  dominant_motion: () => {
+    const pool = [];
+    shuffle(DB.theoryQuestions.dominant_motion).slice(0, 3).forEach(it => pool.push(fromStaticTheoryItem("CORE OF MUSIC / Dominant motion", it)));
+    const tp = pick(DB.tritonePairs), tpOpts = shuffle([tp.resolveM3, ...shuffle(DB.tritonePairs.filter(x => x.resolveM3 !== tp.resolveM3)).slice(0, 3).map(x => x.resolveM3)]);
+    pool.push({ key:`tp_${tp.pair}`, category:"TRITONE RESOLUTION / M3への解決", prompt:`トライトーン【 ${tp.pair} 】の2音がそれぞれ反対方向に半音ずつ動いて解決する「M3」はどれ？`, audioButtons:[{ label:"▶ トライトーン → M3 解決を試聴", steps:[{ rootMidi:tp.rootMidi, intervals:tp.tritoneIv },{ rootMidi:tp.resolveMidi, intervals:tp.resolveIv }] }], options:tpOpts, answerIndex:tpOpts.indexOf(tp.resolveM3), explanation:tp.desc, summary:`${tp.pair} の解決先 → ${tp.resolveM3}` });
+    const k = pick(DB.majorKeys.filter(x => ["C","G","D","A","E","F","B♭","E♭"].includes(x.key)));
+    const cStr = `${k.chords[6]} → ${k.iii7} → ${k.chords[5]}`;
+    const cOpts = shuffle([cStr, `${k.chords[6]} → ${k.chords[2]} → ${k.chords[0]}`, `${k.chords[4]} → ${k.chords[0]} → ${k.chords[5]}`, `${k.chords[6]} → ${k.chords[4]} → ${k.chords[0]}`]);
+    pool.push({ key:`vii_${k.key}`, category:`DIATONIC DOMINANT MOTION / Key of ${k.key}`, prompt:`【 Key of ${k.key} 】で、異常インターバル「o5」を含む Ⅶø7 が強化された Ⅲ7 を経由して Ⅵm7 へ進む進行はどれ？`, audioButtons:[{ label:`▶ ${cStr} を試聴する`, steps:[{ rootMidi:48+((k.rootSemi+11)%12), intervals:[0,3,6,10] },{ rootMidi:48+((k.rootSemi+4)%12), intervals:[0,4,7,10] },{ rootMidi:48+((k.rootSemi+9)%12), intervals:[0,3,7,10] }] }], options:cOpts, answerIndex:cOpts.indexOf(cStr), explanation:`Key of ${k.key} では Ⅶø7(${k.chords[6]}) → Ⅲ7(${k.iii7}) → Ⅵm7(${k.chords[5]}) と進行します。`, summary:`Key ${k.key} Ⅶø7進行 → ${cStr}` });
+    return shuffle(pool);
+  },
+  scale_tone_motion: () => {
+    const pool = [];
+    shuffle(DB.theoryQuestions.scale_tone_motion).slice(0, 4).forEach(it => pool.push(fromStaticTheoryItem("SCALE TONE MOTION / 変形コード", it)));
+    const k = pick(DB.majorKeys.filter(x => ["C","G","D","A","E","F","B♭","E♭"].includes(x.key)));
+    const cStr = `${k.notes[0]} ― ${k.vOverVii} ― ${k.chords[5]} ― ${k.v6}`;
+    const opts = shuffle([cStr, `${k.notes[0]} ― ${k.chords[6]} ― ${k.chords[5]} ― ${k.chords[4]}`, `${k.notes[0]} ― ${k.iOverIii} ― ${k.chords[3]} ― ${k.v6}`, `${k.notes[0]} ― ${k.chords[4]} ― ${k.chords[5]} ― ${k.chords[2]}`]);
+    pool.push({ key:`stm_k_${k.key}`, category:`SCALE TONE MOTION / Key of ${k.key}`, prompt:`【 Key of ${k.key} 】で「スケールトーンモーション下降形」の前半（Ⅰ ― Ⅴ/Ⅶ ― Ⅵm7 ― Ⅴ6）を作ったものはどれ？`, options:opts, answerIndex:opts.indexOf(cStr), explanation:`Key of ${k.key} では【 ${cStr} 】になります。`, summary:`Key ${k.key} STM下降形前半 → ${cStr}` });
+    return shuffle(pool);
+  },
+  functional_motion: () => {
+    const pool = [];
+    shuffle(DB.theoryQuestions.functional_motion).slice(0, 3).forEach(it => pool.push(fromStaticTheoryItem("FUNCTIONAL MOTION / 機能と進行", it)));
+    shuffle(DB.thirdFifthDrill).slice(0, 2).forEach(item => {
+      const opts = shuffle(["Functional motion（進みやすい 3度下進行）","Resistive motion（抵抗感・反抗的進行）","ニュートラル（マイナーコードの5度進行）","Diatonic dominant motion（完全4度上行）"]);
+      pool.push({ key:`tf_${item.move}`, category:"FUNCTIONAL vs RESISTIVE / 進行感の判定", prompt:`次のコード進行【 ${item.move} 】は、Diatonic上の進行分類においてどれに該当するか？`, audioButtons:[{ label:`▶ ${item.move} を試聴する`, steps:item.steps }], options:opts, answerIndex:opts.indexOf(item.category), explanation:`【 ${item.move} 】は「${item.dir}」、Functionは【 ${item.funcMove} 】で評価「${item.evalMark}」＝【 ${item.category} 】です。`, summary:`${item.move} → ${item.category}` });
+    });
+    return shuffle(pool);
+  },
+  out_modulation: () => {
+    const pool = [];
+    shuffle(DB.theoryQuestions.out_modulation).slice(0, 3).forEach(it => pool.push(fromStaticTheoryItem("OUT & MODULATION / III7・dim7・転調", it)));
+    shuffle(DB.borrowedChordsInC).slice(0, 2).forEach(bc => {
+      const groupAnswer = bc.source.split("の")[0];
+      const opts = shuffle(["属調（: G ／ P5上）","下属調（: F ／ P4上）","同主(短)調（: E♭ ／ m3上）","元の調（: C のD7Cに含まれるため借用ではない）"]);
+      pool.push({ key:`bc_${bc.chord}`, category:"BORROWED CHORDS / 借用コード（Key of C）", prompt:`Key of C（: C）の楽曲において、借用コード【 ${bc.chord} 】はどの関係調から借りてきたコードか？`, audioButtons:[{ label:`▶ 使用例（${bc.prog}）を試聴する`, steps:bc.steps }], options:opts, answerIndex:opts.indexOf(groupAnswer), explanation:`【 ${bc.chord} 】は「${bc.source}」に当たる借用コードです（例：${bc.prog}）。`, summary:`Key Cの借用コード ${bc.chord} → ${groupAnswer}` });
+    });
+    return shuffle(pool);
+  },
+  tension_resolve: () => {
+    const pool = [];
+    shuffle(DB.theoryQuestions.tension_resolve).slice(0, 2).forEach(it => pool.push(fromStaticTheoryItem("TENSION RESOLVE / 解決のルール", it)));
+    shuffle(DB.modeResolveDrill).slice(0, 1).forEach(d => {
+      const others = Array.from(new Set(DB.modeResolveDrill.map(x => x.targets))).filter(t => t !== d.targets);
+      const opts = shuffle([d.targets, ...shuffle(others).slice(0, 3)]);
+      pool.push({
+        key: `mr_${d.mode}`, category: `TENSION RESOLVE / ${d.mode}`,
+        prompt: `【 ${d.mode} 】において、テンション【 ${d.tension} 】から上下の隣り合うコードトーンへ解決（Tension resolve）する先の組み合わせはどれ？`,
+        resolveButtons: [
+          { label:`▶ 下行解決（${d.tension} → 下のコードトーン）`, chordRoot:d.chordRoot, chordIv:d.chordIv, app:d.app, cen:d.cen1 },
+          { label:`▶ 上行解決（${d.tension} → 上のコードトーン）`, chordRoot:d.chordRoot, chordIv:d.chordIv, app:d.app, cen:d.cen2 }
+        ],
+        options: opts, answerIndex: opts.indexOf(d.targets), explanation: `${d.note}<br>正解の解決先コードトーン：【 ${d.targets} 】`, summary: `${d.mode} ${d.tension} → ${d.targets}`
+      });
+    });
+    shuffle(DB.microModulationEtudes).slice(0, 2).forEach(m => {
+      const opts = shuffle([m.correct, ...m.distractors]);
+      pool.push({
+        key: `mm_${m.num}`, category: `MICRO MODULATION / ミクロ転調コード進行集 [${m.num}]`,
+        prompt: `${m.question}\n\n進行：${m.progText}`,
+        audioButtons: [{ label:`▶ 進行 [${m.num}] を試聴する`, steps:m.steps }],
+        options: opts, answerIndex: opts.indexOf(m.correct), explanation: m.explanation, summary: `ミクロ転調[${m.num}] → ${m.correct}`
+      });
+    });
+    return shuffle(pool);
+  },
+  comprehensive: () => {
+    const bag = [
+      ...shuffle(DB.workbook119).slice(0, 2).map(buildWorkbookQuestion),
+      ...MODE_BUILDERS.score().slice(0, 1),
+      ...MODE_BUILDERS.major_scale().slice(0, 2),
+      ...MODE_BUILDERS.scale_theory().slice(0, 2),
+      ...MODE_BUILDERS.progression().slice(0, 1),
+      ...MODE_BUILDERS.dominant_motion().slice(0, 2),
+      ...MODE_BUILDERS.scale_tone_motion().slice(0, 1),
+      ...MODE_BUILDERS.functional_motion().slice(0, 1),
+      ...MODE_BUILDERS.out_modulation().slice(0, 2),
+      ...MODE_BUILDERS.tension_resolve().slice(0, 1)
+    ];
+    return shuffle(bag).slice(0, 15);
+  }
+};
+
+/**
+ * ============================================================================
+ * 5. アプリ制御 ＆ UIロジック ＆ GAS送信
+ * ============================================================================
+ */
+const MODE_TITLES = {
+  comprehensive:     "🎓 音楽理論1 総合確認テスト（15問）",
+  interval:          "① インターバル問題集",
+  rhythm:            "② リズム（カウベル位置）",
+  chord_ear:         "③ コード判別",
+  score:             "④ 楽譜・変化記号・臨時記号",
+  major_scale:       "⑤ 調号・Key・関係調・D7C",
+  scale_theory:      "⑥ コード＆スケール",
+  progression:       "⑦ コード進行の初歩",
+  dominant_motion:   "⑧ Dominant motion ＆ トライトーン",
+  scale_tone_motion: "⑨ Scale tone motion ＆ 変形コード",
+  functional_motion: "⑩ Functional ＆ Resistive motion",
+  out_modulation:    "⑪ III7・HmP5b・dim7・転調と借用",
+  tension_resolve:   "⑫ Tension resolve ＆ ミクロ転調実践"
+};
+
+let state = {
+  mode: null, intervalSubmode: "wb_rand", wbSeqOffset: 0,
+  rhythmBpm: 95, rhythmHits: 2,
+  questions: [], currentIndex: 0, score: 0, results: [], wrongQueue: [],
+  selectedRhythmSteps: new Set(), answered: false
+};
+
+function showScreen(id) {
+  ["screen-home", "screen-quiz", "screen-result"].forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
+  document.getElementById("btn-home").classList.toggle("hidden", id === "screen-home");
+}
+
+function goHome() { sound.stopAll(); showScreen("screen-home"); }
+
+function setIntervalSubmode(sub) {
+  state.intervalSubmode = sub;
+  if (sub === "wb_seq") state.wbSeqOffset = 0;
+  ["wb_rand", "wb_seq", "gen"].forEach(k => {
+    const el = document.getElementById(`sub-${k.replace("_", "-")}`);
+    if (el) el.classList.toggle("active", k === sub);
+  });
+  launchModeSession();
+}
+
+function setRhythmSetting(type, val) {
+  if (type === "bpm") {
+    state.rhythmBpm = val;
+    [85, 95, 110].forEach(v => document.getElementById(`bpm-${v}`).classList.toggle("active", v === val));
+  } else {
+    state.rhythmHits = val;
+    [1, 2].forEach(v => document.getElementById(`cb-${v}`).classList.toggle("active", v === val));
+  }
+  launchModeSession();
+}
+
+function startQuiz(modeKey) {
+  sound.init();
+  state.mode = modeKey;
+  document.getElementById("interval-submode-bar").classList.toggle("hidden", modeKey !== "interval");
+  document.getElementById("rhythm-settings-bar").classList.toggle("hidden", modeKey !== "rhythm");
+  document.getElementById("quiz-mode-label").textContent = MODE_TITLES[modeKey];
+  launchModeSession();
+}
+
+function launchModeSession(customQuestions = null) {
+  state.questions = customQuestions || MODE_BUILDERS[state.mode]();
+  state.currentIndex = 0;
+  state.score = 0;
+  state.results = [];
+  state.wrongQueue = [];
+  showScreen("screen-quiz");
+  renderQuestion();
+}
+
+function continueWorkbookSeq() {
+  state.wbSeqOffset += 10;
+  if (state.wbSeqOffset >= DB.workbook119.length) state.wbSeqOffset = 0;
+  launchModeSession();
+}
+
+function retryWrongQuestions() {
+  if (!state.wrongQueue.length) return;
+  const retrySet = state.wrongQueue.map(q => ({ ...q }));
+  document.getElementById("quiz-mode-label").textContent = `${MODE_TITLES[state.mode]}（復習）`;
+  launchModeSession(retrySet);
+}
+
+function renderQuestion() {
+  sound.stopAll();
+  state.answered = false;
+  state.selectedRhythmSteps.clear();
+
+  const q = state.questions[state.currentIndex], total = state.questions.length;
+  document.getElementById("quiz-progress-text").textContent = `${state.currentIndex + 1} / ${total}`;
+  document.getElementById("progress-fill").style.width = `${(state.currentIndex / total) * 100}%`;
+  document.getElementById("q-category").textContent = q.category;
+  document.getElementById("q-text").textContent = q.prompt;
+  document.getElementById("feedback-box").classList.add("hidden");
+
+  const extra = document.getElementById("q-extra-area"), optArea = document.getElementById("options-area");
+  extra.innerHTML = ""; optArea.innerHTML = ""; optArea.className = "options-grid";
+
+  if (q.svg) extra.innerHTML = `<div class="score-canvas">${q.svg}</div>`;
+  if (q.audioButtons && q.audioButtons.length) {
+    extra.innerHTML += `<div class="audio-panel">${q.audioButtons.map((b, idx) => `<button class="btn-play btn-play-seq" onclick="playCustomAudioSteps(${idx})">${b.label}</button>`).join("")}</div>`;
+  }
+  if (q.resolveButtons && q.resolveButtons.length) {
+    extra.innerHTML += `<div class="audio-panel">${q.resolveButtons.map((b, idx) => `<button class="btn-play" onclick="playResolveButton(${idx})">${b.label}</button>`).join("")}</div>`;
+  }
+  if (q.type === "chord_ear") {
+    extra.innerHTML = `<div class="audio-panel"><button class="btn-play" onclick="playChordSequence()">▶ 基準コード → 問題コードを再生</button><button class="btn-secondary" onclick="playTargetOnly()">問題のみ再生</button></div>`;
+    sound.activeTimers.push(setTimeout(() => playChordSequence(), 250));
+  }
+  if (q.type === "rhythm") {
+    let dotsHtml = "", barsHtml = "";
+    for (let b = 0; b < 16; b++) dotsHtml += `<div class="beat-dot" id="beat-dot-${b}"></div>`;
+    for (let bar = 0; bar < 4; bar++) {
+      let cells = "";
+      for (let s = 0; s < 16; s++) {
+        const idx = bar * 16 + s;
+        cells += `<div class="step-cell" id="step-${idx}" onclick="toggleStep(${idx})">${s % 4 === 0 ? s / 4 + 1 : "・"}</div>`;
+      }
+      barsHtml += `<div class="bar-block"><div class="bar-label"><span>${bar+1}小節目</span><span>1拍目 / 2拍目 / 3拍目 / 4拍目</span></div><div class="step-grid">${cells}</div></div>`;
+    }
+    extra.innerHTML = `<div class="audio-panel"><button id="btn-play-rhythm" class="btn-play" onclick="playRhythmSequence()">▶ リズム再生（予備4拍＋4小節）</button></div><div class="rhythm-container"><div class="beat-indicator-row">${dotsHtml}</div>${barsHtml}</div>`;
+    optArea.innerHTML = `<button id="btn-submit-rhythm" class="btn-submit-rhythm" onclick="submitRhythmAnswer()">選択した位置で回答する（0 / ${q.targets.length} 選択中）</button>`;
+    sound.activeTimers.push(setTimeout(() => playRhythmSequence(), 300));
+    return;
+  }
+
+  if (q.options.every(o => o.length <= 18)) optArea.classList.add("two-col");
+  q.options.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.textContent = optText;
+    btn.onclick = () => submitChoiceAnswer(idx);
+    optArea.appendChild(btn);
+  });
+}
+
+function playCustomAudioSteps(btnIndex) {
+  const q = state.questions[state.currentIndex];
+  if (!q || !q.audioButtons || !q.audioButtons[btnIndex]) return;
+  sound.stopAll();
+  const allBtns = document.querySelectorAll(".btn-play-seq");
+  allBtns.forEach(b => b.disabled = true);
+  const steps = q.audioButtons[btnIndex].steps;
+  const baseTime = sound.ctx.currentTime + 0.04;
+  steps.forEach((step, idx) => sound.playChord("seq", step.rootMidi, step.intervals, "seq", 1.05, 0.22, baseTime + idx * 0.78));
+  sound.activeTimers.push(setTimeout(() => allBtns.forEach(b => b.disabled = false), steps.length * 780 + 250));
+}
+
+function playResolveButton(btnIndex) {
+  const q = state.questions[state.currentIndex];
+  if (!q || !q.resolveButtons || !q.resolveButtons[btnIndex]) return;
+  sound.stopAll();
+  const b = q.resolveButtons[btnIndex];
+  sound.playResolveDemo(b.chordRoot, b.chordIv, b.app, b.cen);
+}
+
+function playChordSequence() {
+  const q = state.questions[state.currentIndex];
+  if (!q || q.type !== "chord_ear") return;
+  sound.stopAll();
+  const now = sound.ctx.currentTime + 0.04;
+  sound.playChord(q.rootName, q.rootMidi, [0,4,7], "maj", 0.9, 0.22, now);
+  sound.playChord(q.rootName, q.rootMidi, q.targetChord.intervals, q.targetChord.key, 1.2, 0.22, now + 1.1);
+}
+
+function playTargetOnly() {
+  const q = state.questions[state.currentIndex];
+  if (!q || q.type !== "chord_ear") return;
+  sound.playChord(q.rootName, q.rootMidi, q.targetChord.intervals, q.targetChord.key, 1.2, 0.22);
+}
+
+async function playRhythmSequence() {
+  const q = state.questions[state.currentIndex];
+  if (!q || q.type !== "rhythm") return;
+  sound.stopAll();
+  const btn = document.getElementById("btn-play-rhythm");
+  if (btn) btn.disabled = true;
+
+  await sound.preloadRhythmAssets();
+  const beatSec = 60 / q.bpm, stepSec = beatSec / 4;
+  const startTime = sound.ctx.currentTime + 0.08;
+
+  for (let c = 0; c < 4; c++) sound.scheduleClick(c === 0, startTime + c * beatSec);
+  const mainStart = startTime + 4 * beatSec;
+  for (let step = 0; step < 64; step++) {
+    const t = mainStart + step * stepSec;
+    if (step % 4 === 0) sound.scheduleClick(step % 16 === 0, t);
+    if (q.targets.includes(step)) sound.scheduleCowbell(t);
+  }
+
+  for (let beat = 0; beat < 16; beat++) {
+    const delayMs = ((mainStart + beat * beatSec) - sound.ctx.currentTime) * 1000;
+    sound.activeTimers.push(setTimeout(() => {
+      document.querySelectorAll(".beat-dot").forEach(d => d.classList.remove("active"));
+      const dot = document.getElementById(`beat-dot-${beat}`);
+      if (dot) dot.classList.add("active");
+    }, Math.max(0, delayMs)));
+  }
+
+  const endMs = ((mainStart + 64 * stepSec) - sound.ctx.currentTime) * 1000 + 120;
+  sound.activeTimers.push(setTimeout(() => {
+    document.querySelectorAll(".beat-dot").forEach(d => d.classList.remove("active"));
+    if (btn) btn.disabled = false;
+  }, Math.max(0, endMs)));
+}
+
+function toggleStep(idx) {
+  if (state.answered) return;
+  const q = state.questions[state.currentIndex], cell = document.getElementById(`step-${idx}`);
+  if (state.selectedRhythmSteps.has(idx)) { state.selectedRhythmSteps.delete(idx); cell.classList.remove("selected"); }
+  else { state.selectedRhythmSteps.add(idx); cell.classList.add("selected"); }
+  const submitBtn = document.getElementById("btn-submit-rhythm");
+  if (submitBtn) submitBtn.textContent = `選択した位置で回答する（${state.selectedRhythmSteps.size} / ${q.targets.length} 選択中）`;
+}
+
+function submitRhythmAnswer() {
+  if (state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.currentIndex];
+  const userArr = Array.from(state.selectedRhythmSteps).sort((a, b) => a - b);
+  const isCorrect = userArr.length === q.targets.length && userArr.every((v, i) => v === q.targets[i]);
+  for (let i = 0; i < 64; i++) {
+    const cell = document.getElementById(`step-${i}`), isTarget = q.targets.includes(i), isSelected = state.selectedRhythmSteps.has(i);
+    if (isTarget && isSelected) cell.classList.add("correct-hit");
+    else if (isTarget && !isSelected) cell.classList.add("missed-hit");
+    else if (!isTarget && isSelected) cell.classList.add("wrong-hit");
+  }
+  document.getElementById("btn-submit-rhythm").classList.add("hidden");
+  finishQuestion(isCorrect, q);
+}
+
+function submitChoiceAnswer(chosenIdx) {
+  if (state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.currentIndex], isCorrect = chosenIdx === q.answerIndex;
+  document.querySelectorAll(".option-btn").forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.answerIndex) btn.classList.add("correct");
+    else if (idx === chosenIdx && !isCorrect) btn.classList.add("wrong");
+  });
+  finishQuestion(isCorrect, q);
+}
+
+function finishQuestion(isCorrect, q) {
+  if (isCorrect) state.score++;
+  else state.wrongQueue.push(q);
+  state.results.push({ ok: isCorrect, summary: q.summary });
+
+  const fbTitle = document.getElementById("feedback-title");
+  fbTitle.textContent = isCorrect ? "⭕ 正解！" : "❌ 不正解…";
+  fbTitle.className = "feedback-title " + (isCorrect ? "ok" : "ng");
+
+  let descHtml = q.explanation;
+  if (q.inversionTip) descHtml += `<div class="inv-tip">${q.inversionTip}</div>`;
+  if (q.keyboardSvg) descHtml += q.keyboardSvg;
+  document.getElementById("feedback-desc").innerHTML = descHtml;
+
+  document.getElementById("btn-next").textContent = state.currentIndex === state.questions.length - 1 ? "結果を見る →" : "次の問題へ →";
+  document.getElementById("feedback-box").classList.remove("hidden");
+}
+
+function nextQuestion() {
+  sound.stopAll();
+  if (state.currentIndex < state.questions.length - 1) { state.currentIndex++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById("progress-fill").style.width = "100%";
+  document.getElementById("result-mode-title").textContent = document.getElementById("quiz-mode-label").textContent;
+  document.getElementById("result-score").textContent = `${state.score} / ${state.questions.length}`;
+
+  const sendBtn = document.getElementById("btn-send-gas");
+  if (sendBtn) {
+    sendBtn.disabled = false;
+    sendBtn.textContent = "📤 結果とFBを送信する";
+    sendBtn.style.background = "var(--accent)";
+  }
+  document.getElementById("fb-comment").value = "";
+
+  const retryBtn = document.getElementById("btn-retry-wrong");
+  retryBtn.classList.toggle("hidden", state.wrongQueue.length === 0);
+  if (state.wrongQueue.length) retryBtn.textContent = `🔁 間違えた ${state.wrongQueue.length} 問だけ再挑戦`;
+
+  const isSeqNext = state.mode === "interval" && state.intervalSubmode === "wb_seq" && (state.wbSeqOffset + 10 < DB.workbook119.length);
+  const nextBatchBtn = document.getElementById("btn-next-batch");
+  nextBatchBtn.classList.toggle("hidden", !isSeqNext);
+  if (isSeqNext) nextBatchBtn.textContent = `次の10問へ進む（No.${state.wbSeqOffset+11}〜${Math.min(state.wbSeqOffset+20, DB.workbook119.length)}） →`;
+
+  document.getElementById("review-list").innerHTML = state.results.map((r, i) => `<div class="review-item ${r.ok?"ok":"ng"}"><strong>Q${i+1} [${r.ok?"正解":"ミス"}]</strong> ${r.summary}</div>`).join("");
+  showScreen("screen-result");
+}
+
+async function sendFeedbackToGAS() {
+  if (!GAS_URL) return;
+  const btn = document.getElementById("btn-send-gas");
+  const userName = document.getElementById("fb-name").value.trim();
+  const comment = document.getElementById("fb-comment").value.trim();
+
+  if (userName) localStorage.setItem("mt1_user_name", userName);
+
+  btn.disabled = true;
+  btn.textContent = "送信中...";
+
+  const payload = {
+    userName: userName || "匿名",
+    modeTitle: document.getElementById("result-mode-title").textContent,
+    score: state.score,
+    total: state.questions.length,
+    misses: state.results.filter(r => !r.ok).map(r => r.summary),
+    comment
+  };
+
+  try {
+    await fetch(GAS_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    btn.textContent = "✅ 送信完了！ありがとうございます";
+    btn.style.background = "var(--green)";
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "❌ 送信に失敗しました（再試行）";
+    alert("送信に失敗しました。ネットワーク接続を確認してください。");
+  }
+}
+
+function copyResult() {
+  const misses = state.results.map((r, i) => (!r.ok ? `・Q${i+1}: ${r.summary}` : null)).filter(Boolean);
+  const comment = document.getElementById("fb-comment").value.trim();
+  const text = [
+    "【音楽理論1 問題集 FB】",
+    `モード：${document.getElementById("result-mode-title").textContent}`,
+    `スコア：${state.score} / ${state.questions.length} 問正解`,
+    misses.length ? `ミスした問題：\n${misses.join("\n")}` : "ミス：なし（全問正解）",
+    `感想・気づいた点：${comment}`
+  ].join("\n");
+  navigator.clipboard.writeText(text).then(() => alert("結果をクリップボードにコピーしました！")).catch(() => prompt("以下をコピーしてください：", text));
+}
+
+document.addEventListener("keydown", e => {
+  if (document.getElementById("screen-quiz").classList.contains("hidden")) return;
+  if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  if (!state.answered && ["1","2","3","4"].includes(e.key)) {
+    const btns = document.querySelectorAll(".option-btn");
+    const idx = parseInt(e.key, 10) - 1;
+    if (btns[idx]) btns[idx].click();
+  } else if (state.answered && e.key === "Enter") {
+    nextQuestion();
+  }
+});
+
+bootApp();
+</script>
+</body>
+</html>
